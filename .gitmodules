@@ -1,21 +1,28 @@
 [submodule "core"]
 	path = core
 	url = https://github.com/kagapa-blr/core.git
+	branch = master
 [submodule "desktop-apps"]
 	path = desktop-apps
 	url = https://github.com/kagapa-blr/desktop-apps.git
+	branch = master
 [submodule "desktop-sdk"]
 	path = desktop-sdk
 	url = https://github.com/kagapa-blr/desktop-sdk.git
+	branch = master
 [submodule "dictionaries"]
 	path = dictionaries
 	url = https://github.com/kagapa-blr/dictionaries.git
+	branch = master
 [submodule "sdkjs"]
 	path = sdkjs
 	url = https://github.com/kagapa-blr/sdkjs.git
+	branch = master
 [submodule "web-apps"]
 	path = web-apps
 	url = https://github.com/kagapa-blr/web-apps.git
+	branch = master
 [submodule "build_tools"]
 	path = build_tools
 	url = https://github.com/kagapa-blr/build_tools.git
+	branch = master
