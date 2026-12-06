@@ -26,3 +26,8 @@
 	path = build_tools
 	url = https://github.com/kagapa-blr/build_tools.git
 	branch = master
+
+[submodule "core-fonts"]
+	path = core-fonts
+	url = https://github.com/kagapa-blr/core-fonts.git
+	branch = master

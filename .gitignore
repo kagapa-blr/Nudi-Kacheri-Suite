@@ -1,0 +1,7 @@
+.vs/
+.vscode/
+*.log
+.venv
+venv/
+build/
+session-state/
