@@ -13,34 +13,30 @@
 <body>
   <header class="site-header">
     <div class="nav-container">
-      <a class="brand" href="{{ '/' | relative_url }}">
+      <a class="brand" href="{{ '/index.kn.html' | relative_url }}">
         <span class="brand-badge">ಕ</span>
-        <span data-lang="en">Nudi Kacheri Suite</span>
         <span data-lang="kn">ನುಡಿ ಕಚೇರಿ ಸೂಟ್</span>
+        <span data-lang="en">Nudi Kacheri Suite</span>
       </a>
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="{{ '/' | relative_url }}" data-lang="en">Home</a>
-        <a href="{{ '/' | relative_url }}" data-lang="kn">ಮುಖಪುಟ</a>
+        <a href="{{ '/index.kn.html' | relative_url }}" data-lang="kn">ಮುಖಪುಟ</a>
+        <a href="{{ '/index.en.html' | relative_url }}" data-lang="en">Home</a>
 
-        <a href="{{ '/user/' | relative_url }}" data-lang="en">User Guide</a>
-        <a href="{{ '/user/' | relative_url }}" data-lang="kn">ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ</a>
+        <a href="{{ '/user/kn/index.html' | relative_url }}" data-lang="kn">ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ</a>
+        <a href="{{ '/user/en/index.html' | relative_url }}" data-lang="en">User Guide</a>
 
-        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="en">Installation</a>
-        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ</a>
+        <a href="{{ '/user/kn/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ</a>
+        <a href="{{ '/user/en/installation.html' | relative_url }}" data-lang="en">Installation</a>
 
-        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="en">Keyboard Layout</a>
-        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="kn">ಕೀಬೋರ್ಡ್ ವಿನ್ಯಾಸ</a>
-
-        <a href="{{ '/developer/' | relative_url }}" data-lang="en">Developer Docs</a>
-        <a href="{{ '/developer/' | relative_url }}" data-lang="kn">ಡೆವಲಪರ್ ದಾಖಲೆಗಳು</a>
+        <a href="{{ '/developer/index.html' | relative_url }}">Developer Docs</a>
 
         <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
           English
         </button>
 
         <a class="nav-cta" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases" target="_blank" rel="noopener">
-          <span data-lang="en">Releases ↗</span>
           <span data-lang="kn">ಬಿಡುಗಡೆಗಳು ↗</span>
+          <span data-lang="en">Releases ↗</span>
         </a>
       </nav>
     </div>
@@ -55,15 +51,13 @@
   <footer class="site-footer">
     <div class="footer-container">
       <span>
-        <span data-lang="en">© {{ 'now' | date: "%Y" }} Kannada Ganaka Parishat (kagapa-blr) · Nudi Kacheri Suite</span>
         <span data-lang="kn">© {{ 'now' | date: "%Y" }} ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು (kagapa-blr) · ನುಡಿ ಕಚೇರಿ ಸೂಟ್</span>
+        <span data-lang="en">© {{ 'now' | date: "%Y" }} Kannada Ganaka Parishat (kagapa-blr) · Nudi Kacheri Suite</span>
       </span>
       <div class="footer-links">
         <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener" data-lang="en">Issues</a>
         <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener" data-lang="kn">ಸಮಸ್ಯೆಗಳು</a>
-        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="en">Contributing</a>
-        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="kn">ಕೊಡುಗೆ ನೀಡಿ</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener" data-lang="en">Issues</a>
       </div>
     </div>
   </footer>
@@ -72,47 +66,69 @@
     (function () {
       const STORAGE_KEY = 'nudi_docs_lang';
       const DEFAULT_LANG = 'kn';
+      const BASEURL = '{{ site.baseurl }}';
       const btn = document.getElementById('lang-toggle');
 
-      function applyLanguage(lang) {
-        const activeLang = lang === 'en' ? 'en' : 'kn';
-        document.documentElement.setAttribute('lang', activeLang);
-        document.documentElement.setAttribute('data-active-lang', activeLang);
-
-        document.querySelectorAll('[data-lang]').forEach((el) => {
-          const elLang = el.getAttribute('data-lang');
-          if (elLang === activeLang) {
-            el.classList.remove('lang-hidden');
-          } else {
-            el.classList.add('lang-hidden');
-          }
-        });
-
-        if (btn) {
-          btn.textContent = activeLang === 'kn' ? 'English' : 'ಕನ್ನಡ';
-          btn.setAttribute('title', activeLang === 'kn' ? 'Switch to English' : 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ');
-        }
-
+      function detectCurrentLang() {
+        const path = window.location.pathname;
+        if (path.includes('/user/en/') || path.endsWith('.en.html')) return 'en';
+        if (path.includes('/user/kn/') || path.endsWith('.kn.html')) return 'kn';
         try {
-          localStorage.setItem(STORAGE_KEY, activeLang);
+          return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
         } catch (e) {
-          // Ignore storage restrictions
+          return DEFAULT_LANG;
         }
       }
 
-      let savedLang = DEFAULT_LANG;
-      try {
-        savedLang = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
-      } catch (e) {
-        savedLang = DEFAULT_LANG;
+      function getSwappedUrl(targetLang) {
+        const url = new URL(window.location.href);
+        let path = url.pathname;
+        const otherLang = targetLang === 'en' ? 'kn' : 'en';
+        const cleanBase = BASEURL.replace(/\/$/, '');
+
+        if (path.includes(`/user/${otherLang}/`)) {
+          path = path.replace(`/user/${otherLang}/`, `/user/${targetLang}/`);
+        } else if (path.endsWith(`.${otherLang}.html`)) {
+          path = path.replace(new RegExp(`\\.${otherLang}\\.html$`), `.${targetLang}.html`);
+        } else if (path.endsWith('/')) {
+          path = `${path}index.${targetLang}.html`;
+        } else if (path.endsWith('/index.html')) {
+          path = path.replace(/\/index\.html$/, `/index.${targetLang}.html`);
+        } else {
+          path = `${cleanBase}/index.${targetLang}.html`;
+        }
+
+        url.pathname = path;
+        return url.toString();
       }
 
-      applyLanguage(savedLang);
+      const currentLang = detectCurrentLang();
+      document.documentElement.setAttribute('lang', currentLang);
+      document.documentElement.setAttribute('data-active-lang', currentLang);
+
+      document.querySelectorAll('[data-lang]').forEach((el) => {
+        if (el.getAttribute('data-lang') === currentLang) {
+          el.classList.remove('lang-hidden');
+        } else {
+          el.classList.add('lang-hidden');
+        }
+      });
 
       if (btn) {
+        btn.textContent = currentLang === 'kn' ? 'English' : 'ಕನ್ನಡ';
+        btn.setAttribute(
+          'title',
+          currentLang === 'kn' ? 'Switch to English' : 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ'
+        );
+
         btn.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-active-lang') || DEFAULT_LANG;
-          applyLanguage(current === 'kn' ? 'en' : 'kn');
+          const nextLang = currentLang === 'kn' ? 'en' : 'kn';
+          try {
+            localStorage.setItem(STORAGE_KEY, nextLang);
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+          window.location.href = getSwappedUrl(nextLang);
         });
       }
     })();
