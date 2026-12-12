@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn" data-active-lang="kn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,15 +15,33 @@
     <div class="nav-container">
       <a class="brand" href="{{ '/' | relative_url }}">
         <span class="brand-badge">ಕ</span>
-        <span>Nudi Kacheri Suite</span>
+        <span data-lang="en">Nudi Kacheri Suite</span>
+        <span data-lang="kn">ನುಡಿ ಕಚೇರಿ ಸೂಟ್</span>
       </a>
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/user/' | relative_url }}">User Guide</a>
-        <a href="{{ '/user/installation.html' | relative_url }}">Installation</a>
-        <a href="{{ '/user/keyboard-layout.html' | relative_url }}">Keyboard Layout</a>
-        <a href="{{ '/developer/' | relative_url }}">Developer Docs</a>
-        <a class="nav-cta" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases" target="_blank" rel="noopener">Releases ↗</a>
+        <a href="{{ '/' | relative_url }}" data-lang="en">Home</a>
+        <a href="{{ '/' | relative_url }}" data-lang="kn">ಮುಖಪುಟ</a>
+
+        <a href="{{ '/user/' | relative_url }}" data-lang="en">User Guide</a>
+        <a href="{{ '/user/' | relative_url }}" data-lang="kn">ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ</a>
+
+        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="en">Installation</a>
+        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ</a>
+
+        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="en">Keyboard Layout</a>
+        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="kn">ಕೀಬೋರ್ಡ್ ವಿನ್ಯಾಸ</a>
+
+        <a href="{{ '/developer/' | relative_url }}" data-lang="en">Developer Docs</a>
+        <a href="{{ '/developer/' | relative_url }}" data-lang="kn">ಡೆವಲಪರ್ ದಾಖಲೆಗಳು</a>
+
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+          English
+        </button>
+
+        <a class="nav-cta" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases" target="_blank" rel="noopener">
+          <span data-lang="en">Releases ↗</span>
+          <span data-lang="kn">ಬಿಡುಗಡೆಗಳು ↗</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -36,13 +54,68 @@
 
   <footer class="site-footer">
     <div class="footer-container">
-      <span>© {{ 'now' | date: "%Y" }} Kannada Ganaka Parishat (kagapa-blr) · Nudi Kacheri Suite</span>
+      <span>
+        <span data-lang="en">© {{ 'now' | date: "%Y" }} Kannada Ganaka Parishat (kagapa-blr) · Nudi Kacheri Suite</span>
+        <span data-lang="kn">© {{ 'now' | date: "%Y" }} ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು (kagapa-blr) · ನುಡಿ ಕಚೇರಿ ಸೂಟ್</span>
+      </span>
       <div class="footer-links">
         <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener">Issues</a>
-        <a href="{{ '/developer/contributing.html' | relative_url }}">Contributing</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener" data-lang="en">Issues</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener" data-lang="kn">ಸಮಸ್ಯೆಗಳು</a>
+        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="en">Contributing</a>
+        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="kn">ಕೊಡುಗೆ ನೀಡಿ</a>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'nudi_docs_lang';
+      const DEFAULT_LANG = 'kn';
+      const btn = document.getElementById('lang-toggle');
+
+      function applyLanguage(lang) {
+        const activeLang = lang === 'en' ? 'en' : 'kn';
+        document.documentElement.setAttribute('lang', activeLang);
+        document.documentElement.setAttribute('data-active-lang', activeLang);
+
+        document.querySelectorAll('[data-lang]').forEach((el) => {
+          const elLang = el.getAttribute('data-lang');
+          if (elLang === activeLang) {
+            el.classList.remove('lang-hidden');
+          } else {
+            el.classList.add('lang-hidden');
+          }
+        });
+
+        if (btn) {
+          btn.textContent = activeLang === 'kn' ? 'English' : 'ಕನ್ನಡ';
+          btn.setAttribute('title', activeLang === 'kn' ? 'Switch to English' : 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ');
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, activeLang);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      let savedLang = DEFAULT_LANG;
+      try {
+        savedLang = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
+      } catch (e) {
+        savedLang = DEFAULT_LANG;
+      }
+
+      applyLanguage(savedLang);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-active-lang') || DEFAULT_LANG;
+          applyLanguage(current === 'kn' ? 'en' : 'kn');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
