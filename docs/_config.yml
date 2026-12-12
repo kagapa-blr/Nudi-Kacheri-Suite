@@ -1,3 +1,8 @@
 title: Nudi Kacheri Suite
-description: Documentation for Nudi Kacheri Suite
+description: Official End-User & Developer Documentation for Nudi Kacheri Suite
+baseurl: "/Nudi-Kacheri-Suite"
+url: "https://kagapa-blr.github.io"
 markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
