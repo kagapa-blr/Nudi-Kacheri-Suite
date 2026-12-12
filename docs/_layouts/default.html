@@ -1,1 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-badge">ಕ</span>
+        <span>Nudi Kacheri Suite</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/user/' | relative_url }}">User Guide</a>
+        <a href="{{ '/user/installation.html' | relative_url }}">Installation</a>
+        <a href="{{ '/user/keyboard-layout.html' | relative_url }}">Keyboard Layout</a>
+        <a href="{{ '/developer/' | relative_url }}">Developer Docs</a>
+        <a class="nav-cta" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases" target="_blank" rel="noopener">Releases ↗</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="page-wrapper">
+    <article class="doc-content">
+      {{ content }}
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <span>© {{ 'now' | date: "%Y" }} Kannada Ganaka Parishat (kagapa-blr) · Nudi Kacheri Suite</span>
+      <div class="footer-links">
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="{{ '/developer/contributing.html' | relative_url }}">Contributing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
