@@ -1,18 +1,13 @@
-
 ---
 layout: default
-title: User Guide
+title: User Guides
+permalink: /user/index.html
 ---
 
-# User Documentation
+# User Guides
 
-[← Back to Documentation Home](../index.html)
+Choose your preferred language for the Nudi Kacheri Suite installation instructions.
 
-Everything needed to install, configure, and type in Kannada using **Nudi Kacheri Suite**.
-
-## Guides
-
-1. **[Installation Guide](installation.html)** — Step-by-step setup for Ubuntu Linux (`.deb`) and Windows installers.
-2. **[Usage Guide](usage.html)** — Switching input sources, keyboard shortcuts, and desktop editor workflows.
-3. **[Keyboard Layout Reference](keyboard-layout.html)** — Vowels, consonants, conjuncts (ಒತ್ತಕ್ಷರ), and special key mappings.
-4. **[Troubleshooting](troubleshooting.html)** — Fixes for IBus engine detection, missing Kannada fonts, and Windows runtime prompts.
+- [English user guide](en/index.html)
+- [ಕನ್ನಡ ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ](kn/index.html)
+- [Download the latest Ubuntu or Windows package from GitHub Releases](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest).

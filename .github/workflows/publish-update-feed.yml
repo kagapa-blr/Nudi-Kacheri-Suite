@@ -1,0 +1,85 @@
+name: Publish desktop update feed
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Existing release tag to prepare (for example v1.0.0.1)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-update-feed:
+    runs-on: windows-latest
+    steps:
+      - name: Create updater ZIP and appcast
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repository = '${{ github.repository }}'
+          $tag = $env:RELEASE_TAG
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            throw 'The release tag is required.'
+          }
+
+          $sevenZip = (Get-Command 7z.exe -ErrorAction Stop).Source
+          $work = Join-Path $env:RUNNER_TEMP 'desktop-update-feed'
+          $extract = Join-Path $work 'desktop'
+          New-Item -ItemType Directory -Force -Path $work, $extract | Out-Null
+          gh release download $tag --repo $repository --pattern 'Nudi-Kacheri-Suite-*-x64.7z' --dir $work
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not download the x64 7z package from release $tag."
+          }
+
+          $archives = @(Get-ChildItem -LiteralPath $work -Filter 'Nudi-Kacheri-Suite-*-x64.7z' -File)
+          if ($archives.Count -ne 1) {
+            throw "Expected one x64 7z package in release $tag; found $($archives.Count)."
+          }
+
+          & $sevenZip x -y "-o$extract" $archives[0].FullName
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Could not extract the release package.'
+          }
+
+          $version = $tag -replace '^v', ''
+          $zipName = "Nudi-Kacheri-Suite-$version-x64.zip"
+          $zipPath = Join-Path $work $zipName
+          Push-Location $extract
+          try {
+            & $sevenZip a -tzip -mx=5 -y $zipPath '.\*'
+            if ($LASTEXITCODE -ne 0) {
+              throw 'Could not create the updater ZIP.'
+            }
+          }
+          finally {
+            Pop-Location
+          }
+
+          $md5 = (Get-FileHash -LiteralPath $zipPath -Algorithm MD5).Hash.ToLowerInvariant()
+          $assetUrl = "https://github.com/$repository/releases/download/$tag/$zipName"
+          $feed = @{
+            version = $version
+            package = @{
+              win_64 = @{
+                archive = @{
+                  url = $assetUrl
+                  md5 = $md5
+                }
+              }
+            }
+          }
+          $feedPath = Join-Path $work 'appcast.json'
+          $feed | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $feedPath -Encoding utf8
+
+          gh release upload $tag $zipPath $feedPath --repo $repository --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not upload the updater ZIP and appcast to release $tag."
+          }

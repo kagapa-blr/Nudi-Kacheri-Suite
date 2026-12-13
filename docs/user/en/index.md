@@ -15,14 +15,14 @@ These guides help you install **Nudi Kacheri Suite**, enable Kannada Nudi typing
 <div class="card-grid">
   <div class="card">
     <h3>Installation Guide</h3>
-    <p>Step-by-step instructions for installing packages on Ubuntu Linux (<code>.deb</code> and IBus) and Windows.</p>
+    <p>Install the Ubuntu <code>.deb</code> package or Windows installer published on GitHub Releases.</p>
     <a href="installation.html">Read Installation Guide →</a>
   </div>
 
   <div class="card">
-    <h3>Usage &amp; Input Switching</h3>
-    <p>How to enable input methods, switch languages on the fly, and handle everyday desktop typing.</p>
-    <a href="usage.html">Read Usage Guide →</a>
+    <h3>Download Releases</h3>
+    <p>Get the latest Ubuntu and Windows packages from the official Kagapa repository.</p>
+    <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">Open GitHub Releases →</a>
   </div>
 </div>
 
@@ -32,4 +32,4 @@ These guides help you install **Nudi Kacheri Suite**, enable Kannada Nudi typing
 
 * [Home](../../index.en.html)
 * [Developer Docs](../../developer/index.html)
-* [GitHub Releases](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases)
+* [Latest GitHub release and installer downloads](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest)

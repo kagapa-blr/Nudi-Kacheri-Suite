@@ -25,17 +25,16 @@ permalink: /index.kn.html
     <p>ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪನೆ, ಕನ್ನಡ ನುಡಿ ಟೈಪಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮತ್ತು ದೈನಂದಿನ ಬಳಕೆಯ ಮಾರ್ಗದರ್ಶಿಗಳು.</p>
     <ul>
       <li><a href="{{ '/user/kn/installation.html' | relative_url }}">ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ (Ubuntu ಮತ್ತು Windows)</a></li>
-      <li><a href="{{ '/user/kn/usage.html' | relative_url }}">ಬಳಕೆ ಮತ್ತು ಇನ್‌ಪುಟ್ ಬದಲಾವಣೆ</a></li>
+      <li><a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">ಇತ್ತೀಚಿನ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</a></li>
     </ul>
   </div>
 
   <div class="card">
-    <h3>ಡೆವಲಪರ್ ದಾಖಲೆಗಳು</h3>
-    <p>ತಾಂತ್ರಿಕ ವಿನ್ಯಾಸ, ಬಿಲ್ಡ್ ಪೈಪ್‌ಲೈನ್‌ಗಳು ಮತ್ತು ಇನ್‌ಸ್ಟಾಲರ್ ಪ್ಯಾಕೇಜಿಂಗ್ ಸೂಚನೆಗಳು.</p>
+    <h3>Developer Documentation (English)</h3>
+    <p>Technical guides for architecture, builds, and installer packaging.</p>
     <ul>
-      <li><a href="{{ '/developer/index.html' | relative_url }}">ಡೆವಲಪರ್ ಅವಲೋಕನ</a></li>
-      <li><a href="{{ '/developer/architecture.html' | relative_url }}">ವಾಸ್ತುಶಿಲ್ಪದ ಅವಲೋಕನ</a></li>
-      <li><a href="{{ '/developer/build-ubuntu.html' | relative_url }}">Ubuntu <code>.deb</code> ಪ್ಯಾಕೇಜ್ ನಿರ್ಮಾಣ</a></li>
+      <li><a href="{{ '/developer/index.html' | relative_url }}">Developer Documentation Index (English)</a></li>
+      <li><a href="{{ '/developer/en/development-guide.html' | relative_url }}">Build &amp; Packaging Guide (Ubuntu and Windows, English)</a></li>
     </ul>
   </div>
 </div>
@@ -52,7 +51,7 @@ permalink: /index.kn.html
     <p>ಆಡಳಿತಾತ್ಮಕ ಮತ್ತು ಕಚೇರಿ ಕನ್ನಡ ದಾಖಲೆ ಕಾರ್ಯವಿಧಾನಗಳಿಗಾಗಿ ಡೆಸ್ಕ್‌ಟಾಪ್ ಸಂಪಾದಕ ಮತ್ತು ಇನ್‌ಸ್ಟಾಲರ್ ಪ್ಯಾಕೇಜ್‌ಗಳು.</p>
   </div>
   <div class="card">
-    <h3>ಕಗಪ ಮಾನಕ ವಿನ್ಯಾಸ</h3>
-    <p>ಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು ನುಡಿ ಕೀ ಮ್ಯಾಪಿಂಗ್.</p>
+    <h3>ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತಿನ ನುಡಿ ವಿನ್ಯಾಸ</h3>
+    <p>ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
   </div>
 </div>

@@ -15,14 +15,14 @@ permalink: /user/kn/index.html
 <div class="card-grid">
   <div class="card">
     <h3>ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ</h3>
-    <p>Ubuntu Linux (<code>.deb</code> ಮತ್ತು IBus) ಹಾಗೂ Windows ಗಣಕಗಳಲ್ಲಿ ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪಿಸುವ ವಿಧಾನ.</p>
+    <p>GitHub Releases‌ನಲ್ಲಿರುವ Ubuntu <code>.deb</code> ಪ್ಯಾಕೇಜ್ ಅಥವಾ Windows ಇನ್‌ಸ್ಟಾಲರ್ ಅನ್ನು ಸ್ಥಾಪಿಸುವ ವಿಧಾನ.</p>
     <a href="installation.html">ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ ಓದಿ →</a>
   </div>
 
   <div class="card">
-    <h3>ಬಳಕೆ ಮತ್ತು ಇನ್‌ಪುಟ್ ಬದಲಾವಣೆ</h3>
-    <p>ಇನ್‌ಪುಟ್ ವಿಧಾನ ಸಕ್ರಿಯಗೊಳಿಸುವುದು, ಭಾಷೆ ಬದಲಾಯಿಸುವುದು ಮತ್ತು ದೈನಂದಿನ ಬಳಕೆಯ ಕ್ರಮಗಳು.</p>
-    <a href="usage.html">ಬಳಕೆ ಮಾರ್ಗದರ್ಶಿ ಓದಿ →</a>
+    <h3>ಡೌನ್‌ಲೋಡ್‌ಗಳು</h3>
+    <p>ಕಗಪ ಅಧಿಕೃತ GitHub ರೆಪೊಸಿಟರಿಯಿಂದ ಇತ್ತೀಚಿನ Ubuntu ಮತ್ತು Windows ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ.</p>
+    <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">GitHub Releases ತೆರೆಯಿರಿ →</a>
   </div>
 </div>
 
@@ -32,4 +32,4 @@ permalink: /user/kn/index.html
 
 * [ಮುಖಪುಟ](../../index.kn.html)
 * [ಡೆವಲಪರ್ ದಾಖಲೆಗಳು](../../developer/index.html)
-* [GitHub ಬಿಡುಗಡೆಗಳು](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases)
+* [ಇತ್ತೀಚಿನ GitHub ಬಿಡುಗಡೆ ಮತ್ತು ಇನ್‌ಸ್ಟಾಲರ್ ಡೌನ್‌ಲೋಡ್‌ಗಳು](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest)

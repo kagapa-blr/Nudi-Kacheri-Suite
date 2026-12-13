@@ -1,12 +1,12 @@
 # Nudi Kacheri Suite
 
-Nudi Kacheri Suite is a customized [ONLYOFFICE Desktop Editors](https://github.com/ONLYOFFICE/DesktopEditors) source workspace. It combines the Desktop Editors shell, editor frontends, JavaScript runtime, document-conversion core, dictionaries, and build automation as Git submodules.
+Nudi Kacheri Suite is a desktop editing and Kannada input suite maintained by Kannada Ganaka Parishat (Kagapa). Its source workspace combines the native desktop application, editor interfaces, JavaScript runtime, document-conversion engine, dictionaries, and build automation as Git submodules.
 
 ## Included repositories
 
 | Repository | Purpose |
 | --- | --- |
-| `desktop-apps` | Native Desktop Editors application shell and platform packaging |
+| `desktop-apps` | Native application shell and platform packaging |
 | `desktop-sdk` | Desktop SDK and embedded editor integration |
 | `web-apps` | Document, spreadsheet, presentation, and PDF editor interface |
 | `sdkjs` | JavaScript editor SDK and document runtime |
@@ -33,7 +33,7 @@ git submodule update --init --recursive
 
 ## Build Desktop Editors on Linux
 
-Build requirements and supported dependencies are documented in [`build_tools/README.md`](build_tools/README.md) and [`build_tools/PROJECT_SETUP.md`](build_tools/PROJECT_SETUP.md). The usual Desktop Editors build command is:
+Build requirements and supported dependencies are documented in the [`build_tools` README](https://github.com/kagapa-blr/build_tools#readme) and the [project setup guide](docs/developer/en/project-setup.md). The usual Desktop Editors build command is:
 
 ```bash
 cd build_tools/tools/linux
@@ -51,7 +51,7 @@ Build output is generated below `build_tools/out/`. The exact output path depend
 - Spell-checking and hyphenation: `dictionaries`
 - Build dependencies, automation, and packaging pipeline: `build_tools`
 
-For the detailed change-routing guide and submodule workflow, see [`DEVELOPER.md`](DEVELOPER.md).
+For the detailed change-routing guide and submodule workflow, see the [developer guide](docs/developer/en/developer-guide.md). User installation instructions are available in [English](docs/user/en/installation.md) and [ಕನ್ನಡ](docs/user/kn/installation.md).
 
 ## Submodule change workflow
 

@@ -1,6 +1,6 @@
 # Nudi Kacheri Suite Developer Guide
 
-This workspace is a customized source tree based on [ONLYOFFICE Desktop Editors](https://github.com/ONLYOFFICE/DesktopEditors). The parent repository assembles the project through Git submodules. Source changes must be made inside the submodule that owns the behavior, then the parent repository must record the new submodule commit.
+Nudi Kacheri Suite is maintained by Kannada Ganaka Parishat (Kagapa). Its source workspace is assembled from Git submodules. Make source changes inside the submodule that owns the behavior, then record the updated submodule commit in the parent repository.
 
 ## Repository map
 
@@ -14,7 +14,7 @@ This workspace is a customized source tree based on [ONLYOFFICE Desktop Editors]
 | `dictionaries` | Spell-checking and hyphenation data | Adding or correcting a language dictionary, affix data, thesaurus/hyphenation data, or language package content |
 | `build_tools` | Build orchestration, dependency setup, and product build scripts | Building Desktop Editors, preparing dependencies, configuring output, and generating distributable packages |
 
-The upstream Desktop Editors repository also contains these same components as submodules. This checkout uses custom `kagapa-blr/*` remotes, so treat those forks as the source of truth for this project unless the team explicitly changes the policy.
+The `kagapa-blr/*` component repositories are the source of truth for this product unless the team explicitly changes that policy.
 
 ## How to route a change
 
@@ -37,7 +37,7 @@ When the same feature crosses layers, keep each change in its owning repository.
 - `win-linux/src/`: application startup, windows, tabs, editor tools, themes, events, printing, updates, and native integration.
 - `macos/`: macOS application implementation.
 - `common/`: shared desktop resources, branding, licenses, icons, help, and packaging inputs.
-- `package/`: Linux package generation and product metadata.
+- `package/`: Linux and Windows package generation and product metadata.
 
 ### `desktop-sdk`
 
@@ -108,7 +108,7 @@ Spell-check and hyphenation data: dictionaries
 Build orchestration and generated output: build_tools
 ```
 
-The exact build pipeline is orchestrated by ONLYOFFICE build tooling. The parent repository itself is not the place to compile individual editor components.
+The build pipeline is orchestrated by the `build_tools` component. The parent repository itself is not the place to compile individual editor components.
 
 ## Working with submodules
 
@@ -151,7 +151,7 @@ Do not edit files inside a submodule and expect the parent commit alone to prese
 
 ## Build and test
 
-The source build is driven by the local [`build_tools`](build_tools) submodule. Follow its README and project setup documentation for supported operating-system packages, compiler versions, Qt/Chromium dependencies, and output paths. On Linux, the Desktop Editors build entry point is `build_tools/tools/linux/automate.py`:
+The source build is driven by the local [`build_tools`](https://github.com/kagapa-blr/build_tools) submodule. Follow the [build_tools README](https://github.com/kagapa-blr/build_tools#readme), [project setup guide](project-setup.html), and [development guide](development-guide.html) for supported operating-system packages, compiler versions, Qt/Chromium dependencies, and output paths. On Linux, the Desktop Editors build entry point is `build_tools/tools/linux/automate.py`:
 
 ```bash
 cd build_tools/tools/linux
@@ -179,9 +179,10 @@ Always test the complete user path after a cross-repository change: launch the d
 - Preserve upstream compatibility where practical. For every customization, record the affected submodule, upstream version/base commit, reason, and validation performed.
 - Check the applicable AGPL and third-party license files before redistributing a customized build.
 
-## Useful upstream references
+## Project repositories
 
-- [Desktop Editors](https://github.com/ONLYOFFICE/DesktopEditors)
-- [Build tools](https://github.com/ONLYOFFICE/build_tools)
-- [ONLYOFFICE API documentation](https://api.onlyoffice.com/)
-- [Desktop Editors forum](https://community.onlyoffice.com/)
+- [Nudi Kacheri Suite](https://github.com/kagapa-blr/Nudi-Kacheri-Suite)
+- [Build tools](https://github.com/kagapa-blr/build_tools)
+- [Desktop application](https://github.com/kagapa-blr/desktop-apps)
+- [Editor interface](https://github.com/kagapa-blr/web-apps)
+- [Document engine](https://github.com/kagapa-blr/core)

@@ -25,7 +25,7 @@ permalink: /index.en.html
     <p>Guides for installing packages, enabling Kannada Nudi typing, and daily desktop usage.</p>
     <ul>
       <li><a href="{{ '/user/en/installation.html' | relative_url }}">Installation Guide (Ubuntu &amp; Windows)</a></li>
-      <li><a href="{{ '/user/en/usage.html' | relative_url }}">Usage &amp; Input Switching</a></li>
+      <li><a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">Download the latest packages</a></li>
     </ul>
   </div>
 
@@ -33,9 +33,9 @@ permalink: /index.en.html
     <h3>Developer Documentation</h3>
     <p>Technical architecture, build pipelines, and installer packaging instructions.</p>
     <ul>
-      <li><a href="{{ '/developer/index.html' | relative_url }}">Developer Overview</a></li>
-      <li><a href="{{ '/developer/architecture.html' | relative_url }}">Architecture Overview</a></li>
-      <li><a href="{{ '/developer/build-ubuntu.html' | relative_url }}">Building Ubuntu <code>.deb</code> Packages</a></li>
+      <li><a href="{{ '/developer/index.html' | relative_url }}">Developer Documentation Index</a></li>
+      <li><a href="{{ '/developer/en/developer-guide.html' | relative_url }}">Repository &amp; Change-Routing Guide</a></li>
+      <li><a href="{{ '/developer/en/development-guide.html' | relative_url }}">Build &amp; Packaging Guide (Ubuntu and Windows)</a></li>
     </ul>
   </div>
 </div>
@@ -52,7 +52,7 @@ permalink: /index.en.html
     <p>Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3>KaGaPa Standard Layout</h3>
-    <p>Familiar Kannada Ganaka Parishat Nudi key mappings with full Unicode output and Noto Sans Kannada support.</p>
+    <h3>Kannada Ganaka Parishat Nudi Layout</h3>
+    <p>The familiar Nudi key layout from Kannada Ganaka Parishat, with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>

@@ -18,9 +18,11 @@ title: Home
   </p>
 
   <div class="hero-actions">
-    <a class="btn-primary" href="{{ '/user/installation.html' | relative_url }}">
-      <span data-lang="kn">ಪ್ರಾರಂಭಿಸಿ →</span>
-      <span data-lang="en">Get Started →</span>
+    <a class="btn-primary" href="{{ '/user/kn/installation.html' | relative_url }}" data-lang="kn">
+      <span>ಪ್ರಾರಂಭಿಸಿ →</span>
+    </a>
+    <a class="btn-primary" href="{{ '/user/en/installation.html' | relative_url }}" data-lang="en">
+      <span>Get Started →</span>
     </a>
     <a class="btn-secondary" href="{{ '/developer/' | relative_url }}">
       <span data-lang="kn">ಡೆವಲಪರ್ ದಾಖಲೆಗಳು</span>
@@ -44,49 +46,33 @@ title: Home
     <p data-lang="en">Guides for installing packages, enabling Kannada Nudi typing, and daily desktop usage.</p>
     <ul>
       <li>
-        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ (Ubuntu ಮತ್ತು Windows)</a>
-        <a href="{{ '/user/installation.html' | relative_url }}" data-lang="en">Installation Guide (Ubuntu &amp; Windows)</a>
+        <a href="{{ '/user/kn/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ (Ubuntu ಮತ್ತು Windows)</a>
+        <a href="{{ '/user/en/installation.html' | relative_url }}" data-lang="en">Installation Guide (Ubuntu &amp; Windows)</a>
       </li>
       <li>
-        <a href="{{ '/user/usage.html' | relative_url }}" data-lang="kn">ಬಳಕೆ ಮತ್ತು ಇನ್‌ಪುಟ್ ಬದಲಾವಣೆ</a>
-        <a href="{{ '/user/usage.html' | relative_url }}" data-lang="en">Usage &amp; Input Switching</a>
-      </li>
-      <li>
-        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="kn">ಕನ್ನಡ ಕೀಬೋರ್ಡ್ ವಿನ್ಯಾಸ ಉಲ್ಲೇಖ</a>
-        <a href="{{ '/user/keyboard-layout.html' | relative_url }}" data-lang="en">Kannada Keyboard Layout Reference</a>
-      </li>
-      <li>
-        <a href="{{ '/user/troubleshooting.html' | relative_url }}" data-lang="kn">ದೋಷ ನಿವಾರಣೆ ಮತ್ತು ಫಾಂಟ್ ಸೆಟಪ್</a>
-        <a href="{{ '/user/troubleshooting.html' | relative_url }}" data-lang="en">Troubleshooting &amp; Font Setup</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest" data-lang="kn">ಇತ್ತೀಚಿನ ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</a>
+        <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest" data-lang="en">Download the latest packages</a>
       </li>
     </ul>
   </div>
 
   <div class="card">
-    <h3 data-lang="kn">ಡೆವಲಪರ್ ದಾಖಲೆಗಳು</h3>
+    <h3 data-lang="kn">Developer Documentation (English)</h3>
     <h3 data-lang="en">Developer Documentation</h3>
-    <p data-lang="kn">ತಾಂತ್ರಿಕ ವಿನ್ಯಾಸ, ಬಿಲ್ಡ್ ಪೈಪ್‌ಲೈನ್‌ಗಳು ಮತ್ತು ಇನ್‌ಸ್ಟಾಲರ್ ಪ್ಯಾಕೇಜಿಂಗ್ ಸೂಚನೆಗಳು.</p>
-    <p data-lang="en">Technical architecture, build pipelines, and installer packaging instructions.</p>
+    <p data-lang="kn">Technical guides for architecture, builds, and installer packaging.</p>
+    <p data-lang="en">Technical guides for architecture, builds, and installer packaging.</p>
     <ul>
       <li>
-        <a href="{{ '/developer/' | relative_url }}" data-lang="kn">ಡೆವಲಪರ್ ಅವಲೋಕನ</a>
-        <a href="{{ '/developer/' | relative_url }}" data-lang="en">Developer Overview</a>
+        <a href="{{ '/developer/' | relative_url }}" data-lang="kn">Developer Documentation Index (English)</a>
+        <a href="{{ '/developer/' | relative_url }}" data-lang="en">Developer Documentation Index</a>
       </li>
       <li>
-        <a href="{{ '/developer/architecture.html' | relative_url }}" data-lang="kn">ವಾಸ್ತುಶಿಲ್ಪದ ಅವಲೋಕನ</a>
-        <a href="{{ '/developer/architecture.html' | relative_url }}" data-lang="en">Architecture Overview</a>
+        <a href="{{ '/developer/en/development-guide.html' | relative_url }}" data-lang="kn">Build &amp; Packaging Guide (Ubuntu and Windows, English)</a>
+        <a href="{{ '/developer/en/development-guide.html' | relative_url }}" data-lang="en">Build &amp; Packaging Guide (Ubuntu and Windows)</a>
       </li>
       <li>
-        <a href="{{ '/developer/build-ubuntu.html' | relative_url }}" data-lang="kn">Ubuntu <code>.deb</code> ಪ್ಯಾಕೇಜ್ ನಿರ್ಮಾಣ</a>
-        <a href="{{ '/developer/build-ubuntu.html' | relative_url }}" data-lang="en">Building Ubuntu <code>.deb</code> Packages</a>
-      </li>
-      <li>
-        <a href="{{ '/developer/build-windows.html' | relative_url }}" data-lang="kn">Windows ಇನ್‌ಸ್ಟಾಲರ್ ನಿರ್ಮಾಣ</a>
-        <a href="{{ '/developer/build-windows.html' | relative_url }}" data-lang="en">Building Windows Installers</a>
-      </li>
-      <li>
-        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="kn">ಕೊಡುಗೆ ಮತ್ತು ಬಿಡುಗಡೆ ಪರಿಶೀಲನಾಪಟ್ಟಿ</a>
-        <a href="{{ '/developer/contributing.html' | relative_url }}" data-lang="en">Contributing &amp; Release Checklist</a>
+        <a href="{{ '/developer/en/developer-guide.html' | relative_url }}" data-lang="kn">Repository &amp; Contribution Guide (English)</a>
+        <a href="{{ '/developer/en/developer-guide.html' | relative_url }}" data-lang="en">Repository &amp; Contribution Guide</a>
       </li>
     </ul>
   </div>
@@ -109,9 +95,9 @@ title: Home
     <p data-lang="en">Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3 data-lang="kn">ಕಗಪ ಮಾನಕ ವಿನ್ಯಾಸ</h3>
-    <h3 data-lang="en">KaGaPa Standard Layout</h3>
-    <p data-lang="kn">ಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು ನುಡಿ ಕೀ ಮ್ಯಾಪಿಂಗ್.</p>
-    <p data-lang="en">Familiar Kannada Ganaka Parishat Nudi key mappings with full Unicode output and Noto Sans Kannada support.</p>
+    <h3 data-lang="kn">ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತಿನ ನುಡಿ ವಿನ್ಯಾಸ</h3>
+    <h3 data-lang="en">Kannada Ganaka Parishat Nudi Layout</h3>
+    <p data-lang="kn">ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
+    <p data-lang="en">The familiar Nudi key layout from Kannada Ganaka Parishat, with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>
