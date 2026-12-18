@@ -21,7 +21,7 @@ These guides help you install **Nudi Kacheri Suite**, enable Kannada Nudi typing
 
   <div class="card">
     <h3>Download Releases</h3>
-    <p>Get the latest Ubuntu and Windows packages from the official Kagapa repository.</p>
+    <p>Get the latest Ubuntu and Windows packages from the official KAGAPA (Kannada Kanaka Prathisthana) repository.</p>
     <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">Open GitHub Releases →</a>
   </div>
 </div>

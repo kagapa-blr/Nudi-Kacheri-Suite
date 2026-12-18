@@ -35,6 +35,7 @@ permalink: /index.en.html
     <ul>
       <li><a href="{{ '/developer/index.html' | relative_url }}">Developer Documentation Index</a></li>
       <li><a href="{{ '/developer/en/developer-guide.html' | relative_url }}">Repository &amp; Change-Routing Guide</a></li>
+      <li><a href="{{ '/developer/en/quick-build-testing.html' | relative_url }}">Quick Build &amp; Testing (Windows)</a></li>
       <li><a href="{{ '/developer/en/development-guide.html' | relative_url }}">Build &amp; Packaging Guide (Ubuntu and Windows)</a></li>
     </ul>
   </div>
@@ -52,7 +53,7 @@ permalink: /index.en.html
     <p>Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3>Kannada Ganaka Parishat Nudi Layout</h3>
-    <p>The familiar Nudi key layout from Kannada Ganaka Parishat, with full Unicode output and Noto Sans Kannada support.</p>
+    <h3>KAGAPA Nudi Layout</h3>
+    <p>The familiar Nudi key layout from KAGAPA (Kannada Kanaka Prathisthana), with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>

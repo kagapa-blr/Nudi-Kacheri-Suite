@@ -1,6 +1,6 @@
 # Nudi-Kacheri Suite Development Guide
 
-This guide explains how the `kagapa-blr` component repositories work together to build and package Nudi Kacheri Suite, maintained by Kannada Ganaka Parishat (Kagapa).
+This guide explains how the `kagapa-blr` component repositories work together to build and package Nudi Kacheri Suite, maintained by KAGAPA (Kannada Kanaka Prathisthana).
 
 The project is not one source repository. It is a coordinated set of repositories plus `build_tools`, which downloads, configures, compiles, deploys, and packages them.
 
@@ -301,9 +301,11 @@ When the superproject must record the new component revision, update the submodu
 
 ## 7. Quick development and testing
 
-Do not run `automate.py` for every edit. It updates repositories, checks
-dependencies, rebuilds several components, generates JavaScript, and deploys
-the product. Use the smallest check that can prove your change works.
+Do not run `automate.py desktop` for every edit. It clears the generated
+desktop output, builds and deploys the product, and packages it. Use the
+smallest check that can prove your change works. For the Windows quick-build
+commands and the frontend/native testing split, see the [Quick Build and
+Testing guide](quick-build-testing.html).
 
 ### Quick build helper
 

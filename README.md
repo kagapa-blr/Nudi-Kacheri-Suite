@@ -1,6 +1,6 @@
 # Nudi Kacheri Suite
 
-Nudi Kacheri Suite is a desktop editing and Kannada input suite maintained by Kannada Ganaka Parishat (Kagapa). Its source workspace combines the native desktop application, editor interfaces, JavaScript runtime, document-conversion engine, dictionaries, and build automation as Git submodules.
+Nudi Kacheri Suite is a desktop editing and Kannada input suite maintained by KAGAPA (Kannada Kanaka Prathisthana). It is based on the open-source ONLYOFFICE codebase and adapted for Kannada language workflows. Its source workspace combines the native desktop application, editor interfaces, JavaScript runtime, document-conversion engine, dictionaries, and build automation as Git submodules.
 
 ## Included repositories
 

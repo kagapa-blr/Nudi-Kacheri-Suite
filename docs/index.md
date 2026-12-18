@@ -95,9 +95,9 @@ title: Home
     <p data-lang="en">Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3 data-lang="kn">ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತಿನ ನುಡಿ ವಿನ್ಯಾಸ</h3>
-    <h3 data-lang="en">Kannada Ganaka Parishat Nudi Layout</h3>
-    <p data-lang="kn">ಕನ್ನಡ ಗಣಕ ಪರಿಷತ್ತು ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
-    <p data-lang="en">The familiar Nudi key layout from Kannada Ganaka Parishat, with full Unicode output and Noto Sans Kannada support.</p>
+    <h3 data-lang="kn">KAGAPA ನುಡಿ ವಿನ್ಯಾಸ</h3>
+    <h3 data-lang="en">KAGAPA Nudi Layout</h3>
+    <p data-lang="kn">KAGAPA ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
+    <p data-lang="en">The familiar Nudi key layout from KAGAPA (Kannada Kanaka Prathisthana), with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>
