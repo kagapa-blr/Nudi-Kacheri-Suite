@@ -71,6 +71,7 @@
 
       function detectCurrentLang() {
         const path = window.location.pathname;
+        if (path.includes('/developer/')) return 'en';
         if (path.includes('/user/en/') || path.endsWith('.en.html')) return 'en';
         if (path.includes('/user/kn/') || path.endsWith('.kn.html')) return 'kn';
         try {

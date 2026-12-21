@@ -1,3 +1,10 @@
+---
+layout: default
+title: Developer Guide
+permalink: /developer/en/developer-guide.html
+lang: en
+---
+
 # Nudi Kacheri Suite Developer Guide
 
 Nudi Kacheri Suite is maintained by KAGAPA (Kannada Kanaka Prathisthana). Its source workspace is assembled from Git submodules. Make source changes inside the submodule that owns the behavior, then record the updated submodule commit in the parent repository.

@@ -1,14 +1,15 @@
 ---
 layout: default
-title: Developer Documentation
-permalink: /developer/index.html
+title: Developer Documentation Overview
+permalink: /developer/overview.html
+lang: en
 ---
 
-# Developer Documentation
+# Developer Documentation Overview
 
-Technical guides for building, packaging, and contributing to Nudi Kacheri Suite, maintained by KAGAPA (Kannada Kanaka Prathisthana).
+Use the [Developer Documentation index](index.html) to access the complete English technical guides.
 
-## Guides
+## Deprecated guides (for reference only)
 
 - [Developer guide: repository map and change workflow](en/developer-guide.html) — English
 - [Quick build and testing on Windows](en/quick-build-testing.html) — English

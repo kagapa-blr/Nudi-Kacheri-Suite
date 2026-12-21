@@ -1,4 +1,11 @@
-# Nudi-Kacheri Suite Project Setup
+---
+layout: default
+title: Project Setup
+permalink: /developer/en/project-setup.html
+lang: en
+---
+
+# Nudi Kacheri Suite Project Setup
 
 This guide prepares a local workspace for building Nudi Kacheri Suite with `build_tools` and for maintaining its component repositories under the `kagapa-blr` GitHub account. Nudi Kacheri Suite is maintained by KAGAPA (Kannada Kanaka Prathisthana).
 
