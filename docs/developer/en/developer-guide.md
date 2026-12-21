@@ -170,6 +170,76 @@ Use the narrowest validation for the change:
 
 Always test the complete user path after a cross-repository change: launch the desktop shell, open a representative file, perform the customized action, save/export it, close it, and reopen the result.
 
+## Windows release and automatic updates
+
+Windows release artifacts are generated below the `desktop-apps\package` directory on the build machine:
+
+| Location | Artifact | Purpose |
+| --- | --- | --- |
+| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-<version>-win-x64.exe` | Primary installer for normal installed Windows applications. The current legacy `...-x64.exe` name is also accepted by the feed workflow. |
+| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.zip` | ZIP archive used by the built-in archive updater and portable installations. |
+| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.7z` | Optional smaller/manual-download archive. The Windows updater does not extract 7z directly. |
+
+The safest release should contain the installer, ZIP, and 7z assets. The installer is used for installed builds, ZIP is used for portable/archive updates, and 7z is retained as an optional download format. Do not use the 7z file as the primary Windows updater archive when a ZIP is available.
+
+### Release checklist
+
+1. Update the application version consistently in the Windows build configuration and create a release tag such as `v1.0.0.3`.
+2. Build the Windows packages. Confirm that the expected files exist in:
+   - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\inno`
+   - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\zip`
+3. Confirm the version and architecture in every filename. Prefer the `-win-x64` naming convention:
+   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.exe`
+   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.zip`
+   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.7z`
+4. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
+5. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
+6. Publish the release. The update-feed workflow only processes the latest published release and refuses to generate a feed for an older release.
+7. Run **Actions → Publish desktop update feed → Run workflow**, entering the exact tag (for example, `v1.0.0.3`). The workflow downloads the release assets, calculates MD5 hashes, and uploads `appcast.json` to that release.
+8. Verify that this URL is available before testing the application:
+   `https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
+9. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version.
+
+If the workflow reports that an archive is missing, upload the ZIP from `package\zip` and rerun it. If only a 7z archive is available, the workflow can convert it to ZIP, but uploading the generated ZIP directly is preferred and avoids an extra conversion step.
+
+### How the update feed works
+
+The Windows update service fetches the public feed from:
+
+`https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
+
+The feed contains the release version and Windows package entries similar to:
+
+```json
+{
+  "package": {
+    "version": "1.0.0.3",
+    "win_64": {
+      "iss": {
+        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.3/Nudi-Kacheri-Suite-1.0.0.3-win-x64.exe",
+        "md5": "...",
+        "maxVersion": "1.0.0.3"
+      },
+      "archive": {
+        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.3/Nudi-Kacheri-Suite-1.0.0.3-win-x64.zip",
+        "md5": "..."
+      }
+    }
+  }
+}
+```
+
+The application sends its current version, package type, architecture, and any previously downloaded package information to the update service. The service compares versions and selects the package as follows:
+
+- Installed Windows builds use the `iss` installer entry when it is valid for the current version.
+- Portable builds use the `archive` entry.
+- The package hash is checked before a cached download is reused or installed.
+- The downloaded package is verified, installed or extracted, and the application is restarted when required.
+- If the feed is unavailable, malformed, missing a URL, or the download fails, the About window keeps the error status and provides the Releases link instead of showing a false success.
+- When no newer version exists, the About window shows the green latest-version status with the current version number.
+
+The source of this process is the `desktop-apps` update manager and update daemon. The release automation is defined in `.github\workflows\publish-update-feed.yml`; keep that workflow and the package naming conventions synchronized when changing the release format.
+
 ## Customization rules
 
 - Keep product-specific behavior and branding in the custom fork or a clearly named customization area; avoid modifying third-party vendor code unless required.

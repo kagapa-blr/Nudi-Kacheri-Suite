@@ -47,47 +47,86 @@ jobs:
             throw "Release $tag is not the latest published release ($($latestRelease.tag_name)); refusing to publish a stale update feed."
           }
 
-          $sourceName = "Nudi-Kacheri-Suite-$version-x64.7z"
-          $sources = @($release.assets | Where-Object { $_.name -eq $sourceName })
-          if ($sources.Count -ne 1) {
-            throw "Expected Windows source package '$sourceName' in release $tag; found $($sources.Count)."
+          $installerNames = @(
+            "Nudi-Kacheri-Suite-$version-win-x64.exe",
+            "Nudi-Kacheri-Suite-$version-x64.exe"
+          )
+          $installers = @($release.assets | Where-Object { $_.name -in $installerNames })
+          if ($installers.Count -ne 1) {
+            throw "Expected one Windows installer named '$($installerNames -join "' or '")' in release $tag; found $($installers.Count)."
           }
+          $installerName = $installers[0].name
 
-          $sevenZip = (Get-Command 7z.exe -ErrorAction Stop).Source
+          $zipNames = @(
+            "Nudi-Kacheri-Suite-$version-win-x64.zip",
+            "Nudi-Kacheri-Suite-$version-x64.zip"
+          )
+          $sevenZipNames = @(
+            "Nudi-Kacheri-Suite-$version-win-x64.7z",
+            "Nudi-Kacheri-Suite-$version-x64.7z"
+          )
+          $zipArchives = @($release.assets | Where-Object { $_.name -in $zipNames })
+          $sevenZipArchives = @($release.assets | Where-Object { $_.name -in $sevenZipNames })
+          if ($zipArchives.Count -gt 1 -or ($zipArchives.Count -eq 0 -and $sevenZipArchives.Count -ne 1)) {
+            throw "Expected one Windows ZIP archive, or one 7z archive as fallback, in release $tag. Upload the ZIP for updater use and keep the 7z as an optional manual-download asset."
+          }
+          $archiveName = if ($zipArchives.Count -eq 1) { $zipArchives[0].name } else { $sevenZipArchives[0].name }
+
           $work = Join-Path $env:RUNNER_TEMP 'desktop-update-feed'
-          $extract = Join-Path $work 'desktop'
-          New-Item -ItemType Directory -Force -Path $work, $extract | Out-Null
-          gh release download $tag --repo $repository --pattern $sourceName --dir $work
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+          gh release download $tag --repo $repository --pattern $installerName --dir $work
           if ($LASTEXITCODE -ne 0) {
-            throw "Could not download release package '$sourceName'."
+            throw "Could not download Windows installer '$installerName'."
+          }
+          gh release download $tag --repo $repository --pattern $archiveName --dir $work
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not download Windows archive '$archiveName'."
           }
 
-          & $sevenZip x -y "-o$extract" (Join-Path $work $sourceName)
-          if ($LASTEXITCODE -ne 0) {
-            throw 'Could not extract the release 7z package.'
-          }
-
-          $archiveName = "Nudi-Kacheri-Suite-$version-x64.zip"
+          $installerPath = Join-Path $work $installerName
+          $installerHash = (Get-FileHash -LiteralPath $installerPath -Algorithm MD5).Hash.ToLowerInvariant()
           $archivePath = Join-Path $work $archiveName
-          Push-Location $extract
-          try {
-            & $sevenZip a -tzip -mx=5 -y $archivePath '.\*'
+          if ($archiveName.EndsWith('.7z')) {
+            $sevenZip = (Get-Command 7z.exe -ErrorAction Stop).Source
+            $extract = Join-Path $work 'archive-extract'
+            New-Item -ItemType Directory -Force -Path $extract | Out-Null
+            & $sevenZip x -y "-o$extract" $archivePath
             if ($LASTEXITCODE -ne 0) {
-              throw 'Could not create the ZIP archive required by the updater.'
+              throw "Could not extract Windows archive '$archiveName'."
             }
+            $zipName = [System.IO.Path]::ChangeExtension($archiveName, '.zip')
+            $zipPath = Join-Path $work $zipName
+            Push-Location $extract
+            try {
+              & $sevenZip a -tzip -mx=5 -y $zipPath '.\*'
+              if ($LASTEXITCODE -ne 0) {
+                throw "Could not create ZIP archive '$zipName'."
+              }
+            }
+            finally {
+              Pop-Location
+            }
+            gh release upload $tag $zipPath --repo $repository --clobber
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not upload generated ZIP archive '$zipName'."
+            }
+            $archiveName = $zipName
+            $archivePath = $zipPath
           }
-          finally {
-            Pop-Location
-          }
-
+          $installerUrl = "https://github.com/$repository/releases/download/$tag/$installerName"
+          $archiveUrl = "https://github.com/$repository/releases/download/$tag/$archiveName"
           $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm MD5).Hash.ToLowerInvariant()
-          $assetUrl = "https://github.com/$repository/releases/download/$tag/$archiveName"
           $feed = @{
             package = @{
               version = $version
               win_64 = @{
+                iss = @{
+                  url = $installerUrl
+                  md5 = $installerHash
+                  maxVersion = $version
+                }
                 archive = @{
-                  url = $assetUrl
+                  url = $archiveUrl
                   md5 = $archiveHash
                 }
               }
@@ -96,7 +135,7 @@ jobs:
           $feedPath = Join-Path $work 'appcast.json'
           $feed | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $feedPath -Encoding utf8
 
-          gh release upload $tag $archivePath $feedPath --repo $repository --clobber
+          gh release upload $tag $feedPath --repo $repository --clobber
           if ($LASTEXITCODE -ne 0) {
-            throw "Could not upload the updater ZIP and appcast to release $tag."
+            throw "Could not upload appcast to release $tag."
           }
