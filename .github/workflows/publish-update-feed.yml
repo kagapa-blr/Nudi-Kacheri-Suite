@@ -7,6 +7,8 @@ on:
         description: Reviewed release tag to prepare (for example v1.0.0.1)
         required: true
         type: string
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -19,7 +21,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag_name }}
+          RELEASE_TAG: ${{ inputs.tag_name || github.event.release.tag_name }}
         run: |
           $ErrorActionPreference = 'Stop'
           $repository = '${{ github.repository }}'
