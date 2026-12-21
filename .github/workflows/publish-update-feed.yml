@@ -1,6 +1,8 @@
 name: Publish desktop update feed
 
 on:
+  push:
+    branches: [master]
   workflow_dispatch:
     inputs:
       tag_name:
@@ -12,6 +14,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: desktop-update-feed-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   publish-update-feed:
@@ -25,7 +31,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $repository = '${{ github.repository }}'
-          $tag = $env:RELEASE_TAG
+          $tag = ([string]$env:RELEASE_TAG).Trim()
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $latestReleaseJson = gh api "repos/$repository/releases/latest"
+            if ($LASTEXITCODE -ne 0) {
+              throw 'Could not determine the latest published release.'
+            }
+            $tag = ($latestReleaseJson | ConvertFrom-Json).tag_name
+          }
           if ([string]::IsNullOrWhiteSpace($tag)) {
             throw 'The release tag is required.'
           }
@@ -140,4 +153,14 @@ jobs:
           gh release upload $tag $feedPath --repo $repository --clobber
           if ($LASTEXITCODE -ne 0) {
             throw "Could not upload appcast to release $tag."
+          }
+
+          $publishedAssetsJson = gh release view $tag --repo $repository --json assets
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not verify assets for release $tag."
+          }
+          $appcastAsset = ($publishedAssetsJson | ConvertFrom-Json).assets |
+            Where-Object { $_.name -eq 'appcast.json' }
+          if ($null -eq $appcastAsset -or $appcastAsset.Count -ne 1 -or $appcastAsset[0].size -le 0) {
+            throw "The appcast asset was not published correctly to release $tag."
           }

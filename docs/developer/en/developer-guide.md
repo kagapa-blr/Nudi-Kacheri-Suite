@@ -182,23 +182,26 @@ Windows release artifacts are generated below the `desktop-apps\package` directo
 
 The safest release should contain the installer, ZIP, and 7z assets. The installer is used for installed builds, ZIP is used for portable/archive updates, and 7z is retained as an optional download format. Do not use the 7z file as the primary Windows updater archive when a ZIP is available.
 
-### Release checklist
+### Release checklist and pipeline order
+
+Keep these stages in order. Do not test automatic updates before the feed has been generated and verified.
 
 1. Update the application version consistently in the Windows build configuration and create a release tag such as `v1.0.0.3`.
-2. Build the Windows packages. Confirm that the expected files exist in:
+2. Push the source and documentation changes to `master`. The update-feed workflow validates the latest published release on every `master` push; it does not replace the package build or release upload.
+3. Build the Windows packages. Confirm that the expected files exist in:
    - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\inno`
    - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\zip`
-3. Confirm the version and architecture in every filename. Prefer the `-win-x64` naming convention:
+4. Confirm the version and architecture in every filename. Prefer the `-win-x64` naming convention:
    - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.exe`
    - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.zip`
    - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.7z`
-4. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
-5. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
-6. Publish the release. The update-feed workflow only processes the latest published release and refuses to generate a feed for an older release.
-7. Run **Actions → Publish desktop update feed → Run workflow**, entering the exact tag (for example, `v1.0.0.3`). The workflow downloads the release assets, calculates MD5 hashes, and uploads `appcast.json` to that release.
-8. Verify that this URL is available before testing the application:
+5. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
+6. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
+7. Publish the release. Publishing automatically triggers the update-feed workflow; it only processes the latest published release and refuses to generate a feed for an older release.
+8. Wait for **Publish desktop update feed** to finish successfully. It downloads the release assets, calculates MD5 hashes, uploads `appcast.json`, and verifies that the uploaded asset is non-empty. If the release workflow was skipped or failed, use **Actions → Publish desktop update feed → Run workflow** with the exact tag.
+9. Verify that this URL is available before testing the application:
    `https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
-9. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version.
+10. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version.
 
 If the workflow reports that an archive is missing, upload the ZIP from `package\zip` and rerun it. If only a 7z archive is available, the workflow can convert it to ZIP, but uploading the generated ZIP directly is preferred and avoids an extra conversion step.
 
