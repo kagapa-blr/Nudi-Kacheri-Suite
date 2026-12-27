@@ -54,6 +54,6 @@ permalink: /index.en.html
   </div>
   <div class="card">
     <h3>KAGAPA Nudi Layout</h3>
-    <p>The familiar Nudi key layout from KAGAPA (Kannada Kanaka Prathisthana), with full Unicode output and Noto Sans Kannada support.</p>
+    <p>The familiar Nudi key layout from KANNADA GANAKA PRATISTHANA, with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>

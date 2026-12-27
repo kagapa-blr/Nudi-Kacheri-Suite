@@ -57,26 +57,24 @@ node --check path\to\changed-file.js
 
 ## Test native document-engine changes
 
-`python .\automate.py native` is not a one-library build: it runs the native dependency checks and iterates all configured core, SDK, and desktop projects. Use it for cross-project integration checks, not for each isolated core edit. For a change limited to one core target with an existing generated Makefile, build just that target directly:
+`python .\automate.py native` checks the third-party dependencies, evaluates the qmake projects of all core, SDK, and desktop modules, and brings everything that changed up to date with Ninja. The build files and objects live in `.build\native`; the `.pro` and `.pri` files remain the only place where projects are described.
+
+To build only the target that you changed (and what it depends on), name it in `NUDI_NATIVE_TARGETS`. A target is the name of its `.pro` file without the extension; separate several names with blanks:
 
 ```powershell
-$repoRoot = "C:\path\to\Nudi-Kacheri-Suite"
-$targetDir = Join-Path $repoRoot "core\PdfFile"
-$desktopOutput = Join-Path $repoRoot "build_tools\out\win_64\nudi\DesktopEditors"
-$converterOutput = Join-Path $desktopOutput "converter"
-
-# Run from a Visual Studio x64 developer environment matching the configured toolchain.
-Set-Location $targetDir
-nmake /f Makefile.win_64
-if ($LASTEXITCODE -ne 0) { throw "PdfFile build failed" }
-
-# Close Desktop Editors first, then stage the updated library in both runtime locations.
-$dll = Join-Path $repoRoot "core\build\lib\win_64\PdfFile.dll"
-Copy-Item -LiteralPath $dll -Destination $desktopOutput -Force
-Copy-Item -LiteralPath $dll -Destination $converterOutput -Force
+cd C:\path\to\Nudi-Kacheri-Suite\build_tools\tools\win
+$env:NUDI_NATIVE_TARGETS = "PdfFile"
+python .\automate.py native
+Remove-Item Env:NUDI_NATIVE_TARGETS
 ```
 
-Replace `PdfFile` in the paths and output filename with the affected DLL-producing project (for example, `DocxRenderer`). This example assumes the desktop runtime has already been built and staged, so both destination folders exist. The target's generated `Makefile.win_64` must already exist and match the current configuration; regenerate configuration with `python .\automate.py configure` if it is missing or the Qt/compiler/project configuration changed. This direct build does not rebuild other core dependencies or downstream projects, so use `native` for shared dependency changes, changes spanning multiple projects, or final integration validation. If the project produces an executable rather than a DLL, stage that executable to its corresponding runtime location instead of using the DLL copy commands.
+Close Desktop Editors first: the command also stages the result into `build_tools\out\win_64\nudi\DesktopEditors`. Run it without `NUDI_NATIVE_TARGETS` for changes to shared dependencies, changes that span several projects, and final integration checks.
+
+| Variable | Effect |
+| --- | --- |
+| `NUDI_NATIVE_TARGETS` | Build only these targets and their dependencies |
+| `NUDI_BUILD_JOBS` | Number of parallel jobs. Default: one per CPU, limited by free memory |
+| `NUDI_KEEP_GOING` | `0` reports all errors instead of stopping at the first one |
 
 Validate the specific format path with representative files: open/import, edit if applicable, save/export, and reopen/round-trip the result. A UI-only smoke test does not verify a document-engine change.
 

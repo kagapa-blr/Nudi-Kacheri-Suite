@@ -39,8 +39,36 @@ try {
 	Write-Host '[setup] Synchronizing submodule URLs'
 	Invoke-Git @('submodule', 'sync', '--recursive')
 
-	Write-Host '[setup] Cloning and updating all submodules recursively'
+	Write-Host '[setup] Initializing and updating all submodules recursively'
 	Invoke-Git @('submodule', 'update', '--init', '--recursive')
+
+	Write-Host '[setup] Checking out default branch and pulling latest commits for all submodules'
+	$submodulePaths = Invoke-Git @('submodule', 'foreach', '--recursive', '--quiet', 'echo $sm_path')
+	foreach ($path in $submodulePaths) {
+		if ([string]::IsNullOrWhiteSpace($path)) {
+			continue
+		}
+		$fullPath = Join-Path $RepositoryPath $path
+		if (-not (Test-Path -LiteralPath $fullPath)) {
+			continue
+		}
+		Push-Location $fullPath
+		try {
+			$defaultBranch = (git config -f (Join-Path $RepositoryPath '.gitmodules') --get "submodule.$path.branch" 2>$null) -replace '"', ''
+			if ([string]::IsNullOrWhiteSpace($defaultBranch)) {
+				$defaultBranch = 'master'
+			}
+			Write-Host "[setup] $path -> $defaultBranch"
+			git checkout $defaultBranch 2>$null | Out-Null
+			git pull origin $defaultBranch 2>$null | Out-Null
+		}
+		catch {
+			Write-Warning "Could not sync submodule '$path' to '$defaultBranch': $_"
+		}
+		finally {
+			Pop-Location
+		}
+	}
 
 	Write-Host '[setup] Verifying submodule checkout'
 	Invoke-Git @('submodule', 'status', '--recursive')

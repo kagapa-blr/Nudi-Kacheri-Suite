@@ -7,7 +7,7 @@ lang: en
 
 # Nudi Kacheri Suite Development Guide
 
-This guide explains how the `kagapa-blr` component repositories work together to build and package Nudi Kacheri Suite, maintained by KAGAPA (Kannada Kanaka Prathisthana).
+This guide explains how the `kagapa-blr` component repositories work together to build and package Nudi Kacheri Suite, maintained by KANNADA GANAKA PRATISTHANA.
 
 The project is not one source repository. It is a coordinated set of repositories plus `build_tools`, which downloads, configures, compiles, deploys, and packages them.
 
