@@ -7,3 +7,4 @@ build/
 session-state/
 .build/
 .vcpkg/
+Common/3dParty/heif/x265/source/cmake/Version.cmake

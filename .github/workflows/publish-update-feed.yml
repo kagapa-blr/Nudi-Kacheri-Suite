@@ -138,11 +138,13 @@ jobs:
                 iss = @{
                   url = $installerUrl
                   md5 = $installerHash
+                  size = [string](Get-Item -LiteralPath $installerPath).Length
                   maxVersion = $version
                 }
                 archive = @{
                   url = $archiveUrl
                   md5 = $archiveHash
+                  size = [string](Get-Item -LiteralPath $archivePath).Length
                 }
               }
             }
