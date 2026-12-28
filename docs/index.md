@@ -11,10 +11,10 @@ title: Home
   <h1 data-lang="en">Nudi Kacheri Suite</h1>
 
   <p data-lang="kn">
-    ಉಬುಂಟು ಲಿನಕ್ಸ್ ಮತ್ತು ವಿಂಡೋಸ್‌ಗಾಗಿ ಸಂಪೂರ್ಣ ಡೆಸ್ಕ್‌ಟಾಪ್ ಸಂಪಾದನೆ ಹಾಗೂ ವ್ಯವಸ್ಥಿತ ಕನ್ನಡ ನುಡಿ ಇನ್‌ಪುಟ್ ವಿಧಾನ ಸಲಕರಣೆಗಳು—ವೇಗದ ಮತ್ತು ಮಾನಕ ಯೂನಿಕೋಡ್ ಕನ್ನಡ ಕಾರ್ಯವಿಧಾನಗಳಿಗಾಗಿ.
+    ಕನ್ನಡ ಕೆಲಸಗಳಿಗಾಗಿ ರೂಪಿಸಲಾದ ಉಚಿತ, ಮುಕ್ತ ಮೂಲ ಕಚೇರಿ ಸೂಟ್. Windows ಮತ್ತು Linux ನಲ್ಲಿ ದಸ್ತಾವೇಜು, ಲೆಕ್ಕಪತ್ರ, ಪ್ರಸ್ತುತಿ ಹಾಗೂ PDF ಕಡತಗಳನ್ನು ಸಂಪಾದಿಸಿ ಮತ್ತು ನುಡಿ ಕೀಬೋರ್ಡ್ ಬಳಸಿ ಟೈಪ್ ಮಾಡಿ.
   </p>
   <p data-lang="en">
-    Complete desktop editing and system-wide Kannada Nudi input method tools for Ubuntu Linux and Windows—built for fast, standards-compliant Unicode Kannada workflows.
+    A free, open-source office suite made for working in Kannada. Edit documents, spreadsheets, presentations and PDF files, and type with the Nudi keyboard, on Windows and Linux.
   </p>
 
   <div class="hero-actions">
@@ -45,6 +45,10 @@ title: Home
     <p data-lang="kn">ಪ್ಯಾಕೇಜ್ ಸ್ಥಾಪನೆ, ಕನ್ನಡ ನುಡಿ ಟೈಪಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮತ್ತು ದೈನಂದಿನ ಬಳಕೆಯ ಮಾರ್ಗದರ್ಶಿಗಳು.</p>
     <p data-lang="en">Guides for installing packages, enabling Kannada Nudi typing, and daily desktop usage.</p>
     <ul>
+      <li>
+        <a href="{{ '/user/kn/index.html' | relative_url }}" data-lang="kn">ಪ್ರತಿ ಅಪ್ಲಿಕೇಶನ್‌ನ ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿಗಳು</a>
+        <a href="{{ '/user/en/index.html' | relative_url }}" data-lang="en">User guides for each application</a>
+      </li>
       <li>
         <a href="{{ '/user/kn/installation.html' | relative_url }}" data-lang="kn">ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ (Ubuntu ಮತ್ತು Windows)</a>
         <a href="{{ '/user/en/installation.html' | relative_url }}" data-lang="en">Installation Guide (Ubuntu &amp; Windows)</a>
@@ -95,9 +99,9 @@ title: Home
     <p data-lang="en">Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3 data-lang="kn">KAGAPA ನುಡಿ ವಿನ್ಯಾಸ</h3>
-    <h3 data-lang="en">KAGAPA Nudi Layout</h3>
-    <p data-lang="kn">KAGAPA ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
+    <h3 data-lang="kn">ನುಡಿ ಕೀಬೋರ್ಡ್ ವಿನ್ಯಾಸ</h3>
+    <h3 data-lang="en">Nudi Keyboard Layout</h3>
+    <p data-lang="kn">ಕನ್ನಡ ಗಣಕ ಪ್ರತಿಷ್ಠಾನ ರೂಪಿಸಿದ ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ, ಸಂಪೂರ್ಣ ಯೂನಿಕೋಡ್ ಔಟ್‌ಪುಟ್ ಮತ್ತು Noto Sans Kannada ಬೆಂಬಲದೊಂದಿಗೆ.</p>
     <p data-lang="en">The familiar Nudi key layout from KANNADA GANAKA PRATISTHANA, with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>

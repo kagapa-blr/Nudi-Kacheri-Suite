@@ -8,7 +8,7 @@ permalink: /index.en.html
   <span class="hero-tag">Open-Source Kannada Desktop &amp; Input Suite</span>
   <h1>Nudi Kacheri Suite</h1>
   <p>
-    Complete desktop editing and system-wide Kannada Nudi input method tools for Ubuntu Linux and Windows—built for fast, standards-compliant Unicode Kannada workflows.
+    A free, open-source office suite made for working in Kannada. Edit documents, spreadsheets, presentations and PDF files, and type with the Nudi keyboard, on Windows and Linux.
   </p>
   <div class="hero-actions">
     <a class="btn-primary" href="{{ '/user/en/installation.html' | relative_url }}">Get Started →</a>
@@ -24,6 +24,7 @@ permalink: /index.en.html
     <h3>User Documentation</h3>
     <p>Guides for installing packages, enabling Kannada Nudi typing, and daily desktop usage.</p>
     <ul>
+      <li><a href="{{ '/user/en/index.html' | relative_url }}">User guides for each application</a></li>
       <li><a href="{{ '/user/en/installation.html' | relative_url }}">Installation Guide (Ubuntu &amp; Windows)</a></li>
       <li><a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest">Download the latest packages</a></li>
     </ul>
@@ -53,7 +54,7 @@ permalink: /index.en.html
     <p>Dedicated desktop editor and installer packages tailored for administrative and office Kannada document workflows.</p>
   </div>
   <div class="card">
-    <h3>KAGAPA Nudi Layout</h3>
+    <h3>Nudi Keyboard Layout</h3>
     <p>The familiar Nudi key layout from KANNADA GANAKA PRATISTHANA, with full Unicode output and Noto Sans Kannada support.</p>
   </div>
 </div>

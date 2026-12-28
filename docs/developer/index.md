@@ -14,6 +14,7 @@ This portal contains the English-only technical documentation for contributors a
 - [Project setup](en/project-setup.html) — prepare the repository workspace and component remotes.
 - [Developer guide](en/developer-guide.html) — understand the repository map, change routing, submodules, testing, and release responsibilities.
 - [Development and packaging guide](en/development-guide.html) — configure builds, package the desktop application, and troubleshoot build output.
+- [Writing user guides](en/writing-user-guides.html) — fill in the Kannada and English guide pages.
 - [Quick build and testing](en/quick-build-testing.html) — select the smallest Windows validation command for a change.
 
 ## Release and automatic updates
@@ -35,4 +36,5 @@ Developer documentation is maintained in English only. End-user documentation is
 ## Repository links
 
 - [Nudi Kacheri Suite](https://github.com/kagapa-blr/Nudi-Kacheri-Suite)
+- [License](../license.html)
 - [Latest releases](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest)

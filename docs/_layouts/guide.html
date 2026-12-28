@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% assign guide_lang = page.lang | default: "en" %}
+{% assign guide_root = "/user/" | append: guide_lang | append: "/" %}
+<div class="guide">
+  <details class="guide-nav" open>
+    <summary>{% if guide_lang == "kn" %}ಮಾರ್ಗದರ್ಶಿಗಳು{% else %}Guides{% endif %}</summary>
+    <nav aria-label="{% if guide_lang == "kn" %}ಮಾರ್ಗದರ್ಶಿಗಳು{% else %}Guides{% endif %}">
+      {% for section in site.data.user_guides %}
+      <p class="guide-nav-title">{{ section.group[guide_lang] }}</p>
+      <ul>
+        {% for item in section.pages %}
+        {% assign item_url = guide_root | append: item.path %}
+        <li>
+          <a href="{{ item_url | relative_url }}"{% if page.url contains item_url %} class="active" aria-current="page"{% endif %}>
+            <span>{{ item[guide_lang] }}</span>
+            {% if item.status == "planned" %}<span class="guide-soon">{% if guide_lang == "kn" %}ಶೀಘ್ರದಲ್ಲಿ{% else %}Soon{% endif %}</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+  </details>
+
+  <div class="guide-body">
+    {{ content }}
+  </div>
+
+  <aside class="guide-toc" hidden>
+    <p class="guide-nav-title">{% if guide_lang == "kn" %}ಈ ಪುಟದಲ್ಲಿ{% else %}On this page{% endif %}</p>
+    <ul></ul>
+  </aside>
+</div>
+
+<script>
+  (function () {
+    const menu = document.querySelector('.guide-nav');
+    if (window.matchMedia('(max-width: 860px)').matches) menu.removeAttribute('open');
+
+    const toc = document.querySelector('.guide-toc');
+    const headings = document.querySelectorAll('.guide-body h2');
+    if (headings.length < 2) return;
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = 'section-' + (index + 1);
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      const item = document.createElement('li');
+      item.appendChild(link);
+      toc.querySelector('ul').appendChild(item);
+    });
+    toc.hidden = false;
+  })();
+</script>

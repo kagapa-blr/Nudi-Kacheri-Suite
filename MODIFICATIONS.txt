@@ -1,0 +1,21 @@
+Nudi Kacheri Suite is a modified version based on the original ONLYOFFICE
+software developed by Ascensio System SIA (https://github.com/ONLYOFFICE/DesktopEditors).
+See LICENSE for the licence terms.
+
+The modifications are made and maintained by KANNADA GANAKA PRATISTHANA.
+
+Summary of modifications (made since August 2026; first public release:
+27 October 2026)
+
+- Product name, logo, start page, About window and installer branding
+- Kannada (kn) and English user interface
+- Nudi Kannada keyboard started together with the Windows application
+- Nudi IBus engine integration on Linux
+- Conversion between Nudi ASCII text and Unicode Kannada
+- Bundled Nudi and Noto Sans Kannada fonts and a Kannada spelling dictionary
+- Updates published through the project's own GitHub releases
+- Windows build with Qt 6 and Ninja, and Inno Setup packaging
+
+The full, dated record of every change is the Git history of this repository
+(https://github.com/kagapa-blr/Nudi-Kacheri-Suite/commits/master) and of each
+component repository listed in README.md.

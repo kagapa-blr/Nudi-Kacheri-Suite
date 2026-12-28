@@ -9,12 +9,26 @@ lang: en
 
 This guide prepares a local workspace for building Nudi Kacheri Suite with `build_tools` and for maintaining its component repositories under the `kagapa-blr` GitHub account. Nudi Kacheri Suite is maintained by KANNADA GANAKA PRATISTHANA.
 
+## Quick start on Windows
+
+On Windows, clone this repository with its submodules. They already sit next to `build_tools`, so no separate component clones are needed.
+
+```powershell
+git clone --recurse-submodules https://github.com/kagapa-blr/Nudi-Kacheri-Suite.git
+cd Nudi-Kacheri-Suite\build_tools\tools\win
+python .\automate.py check
+```
+
+`check` lists missing tools. The build needs Visual Studio with the C++ x64 tools, a 64-bit MSVC kit of Qt 6, Python, Node.js 20 or later, Java 11 or later, Ninja, CMake, Perl and 7-Zip. Packaging also needs Inno Setup 6. Continue with [Quick build and testing](quick-build-testing.html).
+
+The rest of this page describes the Linux workspace.
+
 ## 1. Expected local layout
 
 `build_tools` expects the source repositories to be sibling directories:
 
 ```text
-/home/ravikumar/Desktop/dev/
+$HOME/dev/
   build_tools/
   core/
   sdkjs/
@@ -33,7 +47,7 @@ Do not clone the `Nudi-Kacheri-Suite` superproject into `core/`, `sdkjs/`, or an
 ## 2. Clone the Kagapa build tools
 
 ```bash
-cd /home/ravikumar/Desktop/dev
+cd $HOME/dev
 
 git clone https://github.com/kagapa-blr/build_tools.git build_tools
 cd build_tools
@@ -42,7 +56,7 @@ cd build_tools
 If `build_tools` already exists:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 git fetch origin
 git checkout master
 git pull --ff-only
@@ -53,7 +67,7 @@ git pull --ff-only
 Run these commands from the parent directory of `build_tools`:
 
 ```bash
-cd /home/ravikumar/Desktop/dev
+cd $HOME/dev
 
 git clone https://github.com/kagapa-blr/core.git core
 git clone https://github.com/kagapa-blr/sdkjs.git sdkjs
@@ -91,7 +105,7 @@ Forking is preferred over copying because each fork keeps the upstream history a
 The clone commands above already configure each Kagapa repository as `origin`. If you maintain a separate upstream remote, add it explicitly without replacing the Kagapa origin:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/core
+cd $HOME/dev/core
 git remote add upstream https://github.com/<upstream-owner>/core.git
 git fetch --all
 ```
@@ -101,7 +115,7 @@ Repeat with the matching repository name for each component.
 To update a customized component from its upstream remote:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/core
+cd $HOME/dev/core
 git fetch upstream
 git checkout master
 git merge --ff-only upstream/master
@@ -119,7 +133,7 @@ git checkout -b nudi-kacheri-customizations
 The `Nudi-Kacheri-Suite` repository is a separate superproject. Clone it into its own directory only when you need its submodule manifest or documentation:
 
 ```bash
-cd /home/ravikumar/Desktop/dev
+cd $HOME/dev
 git clone https://github.com/kagapa-blr/Nudi-Kacheri-Suite.git Nudi-Kacheri-Suite
 cd Nudi-Kacheri-Suite
 git submodule sync --recursive
@@ -138,7 +152,7 @@ Commit both the `.gitmodules` change and the updated submodule commits in the su
 ## 6. Verify the build_tools layout
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 for repo in core sdkjs web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
   test -d "../$repo/.git" && echo "OK: $repo" || echo "MISSING: $repo"
 done
@@ -153,14 +167,14 @@ The current build_tools code derives repository URLs from its configured reposit
 The intended desktop command is:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/tools/linux
+cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
 For an incremental local Nudi Kacheri Suite build and launch, use:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 ./quick-build.sh build-run
 ```
 

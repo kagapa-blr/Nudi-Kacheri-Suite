@@ -9,7 +9,7 @@ lang: en
 
 Use the [Developer Documentation index](index.html) to access the complete English technical guides.
 
-## Deprecated guides (for reference only)
+## Guides
 
 - [Developer guide: repository map and change workflow](en/developer-guide.html) — English
 - [Quick build and testing on Windows](en/quick-build-testing.html) — English

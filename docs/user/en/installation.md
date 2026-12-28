@@ -1,7 +1,8 @@
 ---
-layout: default
+layout: guide
 title: Installation Guide
 permalink: /user/en/installation.html
+lang: en
 ---
 
 # Installation Guide
@@ -12,10 +13,9 @@ Download official installers from the [latest Nudi Kacheri Suite GitHub release]
 
 ## Choose the correct package
 
-- **Windows x64 installer (`.exe`)**: recommended for normal installation, Start menu shortcuts, and automatic updates.
-- **Windows x64 ZIP (`.zip`)**: portable/archive installation. Extract it to a writable folder before starting the application.
-- **Windows 7z (`.7z`)**: optional manual-download archive. The built-in updater uses ZIP rather than 7z.
-- **Ubuntu/Debian (`.deb`)**: package for supported Ubuntu/Debian systems.
+- **Windows x64 installer (`Nudi-Kacheri-Suite-<version>-win-x64.exe`)**: recommended. Adds shortcuts and supports updates from inside the application. Requires 64-bit Windows 10 or 11.
+- **Windows x64 ZIP (`.zip`) or 7z (`.7z`)**: portable copy. Extract it to a folder you can write to before starting the application.
+- **Ubuntu/Debian (`.deb`)**: not every release includes this package. If it is missing from **Assets**, no Linux package was published for that version.
 
 ## Ubuntu Linux (`.deb` package)
 
@@ -34,21 +34,25 @@ Download official installers from the [latest Nudi Kacheri Suite GitHub release]
 ## Windows (recommended installer)
 
 1. Open the [latest release](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest) and download the Windows x64 setup `.exe` from **Assets**.
-2. Run the downloaded installer and follow its prompts. Approve the Windows permission prompt if shown.
+2. Run the downloaded installer and follow its prompts. Approve the Windows permission prompt if shown. The installer is not digitally signed yet, so Windows may show a warning. Check that you downloaded it from the official release page, then choose **More info → Run anyway**.
 3. Launch **Nudi Kacheri Suite** from the Start menu or desktop shortcut.
-4. Select the Nudi input source from the Windows input-language menu when you want to type Kannada.
+4. The Nudi Kannada keyboard starts with the application. You do not need to add a Windows input language.
 
 The release may also include a portable `.zip` or `.7z` archive. Extract the archive to a folder you can access and run `DesktopEditors.exe`; portable archives do not install Start menu shortcuts.
 
 ## Updates
 
-Use **About → Check for updates** inside the application. When an update is available, review the displayed version and follow the download and restart instructions. Close open documents and save your work before restarting.
+Use **About → Check for updates** inside the application. When an update is available, the application shows the version and asks before it downloads or installs it. Save your work first.
+
+- **From version 1.0.0.3 or older**: download and run the new installer once. Later versions can then update from inside the application.
+- **Portable copy**: download the new ZIP and extract it to a new folder.
 
 If update information cannot be loaded, verify your internet connection and download the matching Windows or Ubuntu package from the [GitHub Releases page](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest).
 
 ## Troubleshooting
 
 - If the application does not start after installation, restart Windows and try again.
-- If Kannada input is missing, sign out and back in, then select Nudi from the system input-source menu.
+- If Kannada input is missing on Windows, close Nudi Kacheri Suite completely and start it again. If you use security software, check that it has not blocked `Kannada.exe`.
+- If Kannada input is missing on Linux, sign out and back in, then select Nudi from the input-source menu.
 - If a package is rejected, confirm that it matches your operating system and architecture and download it again from the official release.
 - Report reproducible problems through [GitHub Issues](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues), including your OS and application version.

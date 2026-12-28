@@ -18,6 +18,7 @@ Nudi Kacheri Suite is maintained by KANNADA GANAKA PRATISTHANA. Its source works
 | `web-apps` | Main editor user interface | Toolbar, panels, menus, dialogs, editor layout, document/spreadsheet/presentation/PDF UI, UI strings and web-side interaction behavior |
 | `sdkjs` | JavaScript editor SDK and document model/runtime | Client-side editor APIs, document model behavior, commands, collaboration-facing client logic, shared Word/Cell/Slide/PDF runtime behavior |
 | `core` | Native document engines and converters (`x2t` and related components) | File parsing, conversion, rendering, import/export, OOXML/ODF/RTF/PDF and other document-format behavior |
+| `core-fonts` | Bundled fonts | Adding or updating fonts shipped with the editors |
 | `dictionaries` | Spell-checking and hyphenation data | Adding or correcting a language dictionary, affix data, thesaurus/hyphenation data, or language package content |
 | `build_tools` | Build orchestration, dependency setup, and product build scripts | Building Desktop Editors, preparing dependencies, configuring output, and generating distributable packages |
 
@@ -122,7 +123,7 @@ The build pipeline is orchestrated by the `build_tools` component. The parent re
 Clone or initialize the complete tree:
 
 ```bash
-git clone --recurse-submodules <your-parent-repository-url>
+git clone --recurse-submodules https://github.com/kagapa-blr/Nudi-Kacheri-Suite.git
 cd Nudi-Kacheri-Suite
 git submodule update --init --recursive
 ```
@@ -132,7 +133,7 @@ Before changing code, inspect both levels:
 ```bash
 git status --short --branch
 git submodule status --recursive
-for dir in build_tools core desktop-apps desktop-sdk dictionaries sdkjs web-apps; do
+for dir in build_tools core core-fonts desktop-apps desktop-sdk dictionaries sdkjs web-apps; do
   git -C "$dir" status --short --branch
 done
 ```
@@ -165,6 +166,8 @@ cd build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
+On Windows, use `build_tools\tools\win\automate.py`; see [Quick build and testing](quick-build-testing.html).
+
 The local `desktop-apps/package/Makefile` expects generated build output under a `build_tools/out/<platform>/<company>/` tree, so package creation is not a standalone operation.
 
 Use the narrowest validation for the change:
@@ -183,32 +186,33 @@ Windows release artifacts are generated below the `desktop-apps\package` directo
 
 | Location | Artifact | Purpose |
 | --- | --- | --- |
-| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-<version>-win-x64.exe` | Primary installer for normal installed Windows applications. The current legacy `...-x64.exe` name is also accepted by the feed workflow. |
-| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.zip` | ZIP archive used by the built-in archive updater and portable installations. |
-| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.7z` | Optional smaller/manual-download archive. The Windows updater does not extract 7z directly. |
+| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-<version>-win-x64.exe` | Primary installer for normal installed Windows applications. The older `...-x64.exe` name is also accepted by the feed workflow. |
+| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-Standalone-<version>-win-x64.exe` | Optional installer that includes the offline help files. The feed workflow ignores it. |
+| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.zip` | ZIP archive for portable copies. The update feed also needs it. |
+| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.7z` | Optional smaller/manual-download archive. The feed workflow converts it to ZIP only when no ZIP was uploaded. |
 
-The safest release should contain the installer, ZIP, and 7z assets. The installer is used for installed builds, ZIP is used for portable/archive updates, and 7z is retained as an optional download format. Do not use the 7z file as the primary Windows updater archive when a ZIP is available.
+The safest release should contain the installer, ZIP, and 7z assets. The installer updates installed copies. Portable copies cannot update themselves yet, so their users download the new ZIP. The packages are not digitally signed yet: the updater accepts an unsigned installer only from this project's GitHub releases, after checking its hash.
 
 ### Release checklist and pipeline order
 
 Keep these stages in order. Do not test automatic updates before the feed has been generated and verified.
 
-1. Update the application version consistently in the Windows build configuration and create a release tag such as `v1.0.0.3`.
+1. Set `version` in `build_tools\tools\win\package-config.json` and use the matching release tag, for example `v1.0.0.5`.
 2. Push the source and documentation changes to `master`. The update-feed workflow validates the latest published release on every `master` push; it does not replace the package build or release upload.
 3. Build the Windows packages. Confirm that the expected files exist in:
-   - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\inno`
-   - `C:\Users\techk\Desktop\Nudi-Kacheri-Suite\desktop-apps\package\zip`
+   - `<repository>\desktop-apps\package\inno`
+   - `<repository>\desktop-apps\package\zip`
 4. Confirm the version and architecture in every filename. Prefer the `-win-x64` naming convention:
-   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.exe`
-   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.zip`
-   - `Nudi-Kacheri-Suite-1.0.0.3-win-x64.7z`
+   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.exe`
+   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.zip`
+   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.7z`
 5. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
 6. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
 7. Publish the release. Publishing automatically triggers the update-feed workflow; it only processes the latest published release and refuses to generate a feed for an older release.
-8. Wait for **Publish desktop update feed** to finish successfully. It downloads the release assets, calculates MD5 hashes, uploads `appcast.json`, and verifies that the uploaded asset is non-empty. If the release workflow was skipped or failed, use **Actions → Publish desktop update feed → Run workflow** with the exact tag.
+8. Wait for **Publish desktop update feed** to finish successfully. It downloads the release assets, records file sizes, calculates MD5 hashes, uploads `appcast.json`, and verifies that the uploaded asset is non-empty. If the release workflow was skipped or failed, use **Actions → Publish desktop update feed → Run workflow** with the exact tag.
 9. Verify that this URL is available before testing the application:
    `https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
-10. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version.
+10. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version. Versions 1.0.0.3 and older cannot install an unsigned update, so their users must run the new installer once.
 
 If the workflow reports that an archive is missing, upload the ZIP from `package\zip` and rerun it. If only a 7z archive is available, the workflow can convert it to ZIP, but uploading the generated ZIP directly is preferred and avoids an extra conversion step.
 
@@ -223,16 +227,18 @@ The feed contains the release version and Windows package entries similar to:
 ```json
 {
   "package": {
-    "version": "1.0.0.3",
+    "version": "1.0.0.5",
     "win_64": {
       "iss": {
-        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.3/Nudi-Kacheri-Suite-1.0.0.3-win-x64.exe",
+        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.5/Nudi-Kacheri-Suite-1.0.0.5-win-x64.exe",
         "md5": "...",
-        "maxVersion": "1.0.0.3"
+        "size": "...",
+        "maxVersion": "1.0.0.5"
       },
       "archive": {
-        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.3/Nudi-Kacheri-Suite-1.0.0.3-win-x64.zip",
-        "md5": "..."
+        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.5/Nudi-Kacheri-Suite-1.0.0.5-win-x64.zip",
+        "md5": "...",
+        "size": "..."
       }
     }
   }
@@ -242,7 +248,7 @@ The feed contains the release version and Windows package entries similar to:
 The application sends its current version, package type, architecture, and any previously downloaded package information to the update service. The service compares versions and selects the package as follows:
 
 - Installed Windows builds use the `iss` installer entry when it is valid for the current version.
-- Portable builds use the `archive` entry.
+- The `archive` entry describes the ZIP package. Portable copies are updated by hand for now.
 - The package hash is checked before a cached download is reused or installed.
 - The downloaded package is verified, installed or extracted, and the application is restarted when required.
 - If the feed is unavailable, malformed, missing a URL, or the download fails, the About window keeps the error status and provides the Releases link instead of showing a false success.
@@ -257,7 +263,7 @@ The source of this process is the `desktop-apps` update manager and update daemo
 - Treat generated bundles and build output as artifacts. Change source/configuration and regenerate them using the repository build process.
 - Keep localization changes in the owning localization area: editor UI translations in `web-apps/translation` and language data in `dictionaries`.
 - Preserve upstream compatibility where practical. For every customization, record the affected submodule, upstream version/base commit, reason, and validation performed.
-- Check the applicable AGPL and third-party license files before redistributing a customized build.
+- Keep the ONLYOFFICE attribution, the licence files and the notices in the About window. Record notable changes in `MODIFICATIONS.txt`, and check the AGPL and third-party licence files before redistributing a build. See the [License page](../../license.html).
 
 ## Project repositories
 

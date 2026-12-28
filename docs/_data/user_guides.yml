@@ -1,0 +1,72 @@
+# Left menu of the user guides. Each entry is a page under docs/user/en/ and docs/user/kn/.
+# Remove "status: planned" when a guide is ready in both languages.
+- group:
+    en: Getting started
+    kn: ಪ್ರಾರಂಭಿಸಿ
+  pages:
+    - path: index.html
+      en: Overview
+      kn: ಪರಿಚಯ
+    - path: installation.html
+      en: Installation
+      kn: ಸ್ಥಾಪನೆ
+- group:
+    en: User guides
+    kn: ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿಗಳು
+  pages:
+    - path: kannada-tools/
+      en: Kannada Tools
+      kn: ಕನ್ನಡ ಸಾಧನಗಳು
+      description:
+        en: Type in Kannada and convert Nudi text.
+        kn: ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ ಮತ್ತು ನುಡಿ ಪಠ್ಯವನ್ನು ಪರಿವರ್ತಿಸಿ.
+      status: planned
+    - path: document-editor/
+      en: Document Editor
+      kn: ದಸ್ತಾವೇಜು ಸಂಪಾದಕ
+      description:
+        en: Write and format letters, reports and other documents.
+        kn: ಪತ್ರಗಳು, ವರದಿಗಳು ಮತ್ತು ಇತರ ದಸ್ತಾವೇಜುಗಳನ್ನು ಬರೆಯಿರಿ ಮತ್ತು ವಿನ್ಯಾಸಗೊಳಿಸಿ.
+      status: planned
+    - path: spreadsheet-editor/
+      en: Spreadsheet Editor
+      kn: ಲೆಕ್ಕಪತ್ರ ಸಂಪಾದಕ
+      description:
+        en: Work with tables, formulas and charts.
+        kn: ಕೋಷ್ಟಕಗಳು, ಸೂತ್ರಗಳು ಮತ್ತು ಚಾರ್ಟ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಿ.
+      status: planned
+    - path: presentation-editor/
+      en: Presentation Editor
+      kn: ಪ್ರಸ್ತುತಿ ಸಂಪಾದಕ
+      description:
+        en: Create and show slides.
+        kn: ಸ್ಲೈಡ್‌ಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಪ್ರದರ್ಶಿಸಿ.
+      status: planned
+    - path: pdf-editor/
+      en: PDF Editor
+      kn: PDF ಸಂಪಾದಕ
+      description:
+        en: View, edit and comment on PDF files.
+        kn: PDF ಕಡತಗಳನ್ನು ನೋಡಿ, ಸಂಪಾದಿಸಿ ಮತ್ತು ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ.
+      status: planned
+    - path: form-creator/
+      en: Form Creator
+      kn: ನಮೂನೆ ರಚನೆ
+      description:
+        en: Create forms and fill them in.
+        kn: ನಮೂನೆಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಭರ್ತಿ ಮಾಡಿ.
+      status: planned
+    - path: diagram-viewer/
+      en: Diagram Viewer
+      kn: ರೇಖಾಚಿತ್ರ ವೀಕ್ಷಕ
+      description:
+        en: Open and view diagrams.
+        kn: ರೇಖಾಚಿತ್ರಗಳನ್ನು ತೆರೆಯಿರಿ ಮತ್ತು ನೋಡಿ.
+      status: planned
+    - path: plugins/
+      en: Plugins
+      kn: ಪ್ಲಗಿನ್‌ಗಳು
+      description:
+        en: Add extra features to the editors.
+        kn: ಸಂಪಾದಕಗಳಿಗೆ ಹೆಚ್ಚುವರಿ ಸೌಲಭ್ಯಗಳನ್ನು ಸೇರಿಸಿ.
+      status: planned

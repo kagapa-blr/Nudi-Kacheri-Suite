@@ -13,10 +13,10 @@ The project is not one source repository. It is a coordinated set of repositorie
 
 ## 1. Workspace layout
 
-Keep repositories as siblings under `/home/ravikumar/Desktop/dev`:
+Keep repositories as siblings in one folder. The Linux examples in this guide use `$HOME/dev`:
 
 ```text
-/home/ravikumar/Desktop/dev/
+$HOME/dev/
   build_tools/
   core/
   sdkjs/
@@ -49,7 +49,7 @@ https://github.com/kagapa-blr/document-templates.git
 Check them all:
 
 ```bash
-cd /home/ravikumar/Desktop/dev
+cd $HOME/dev
 for repo in build_tools core sdkjs sdkjs-forms onlyoffice.github.io web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
   printf '%-24s ' "$repo"
   git -C "$repo" remote get-url origin
@@ -208,7 +208,7 @@ upstream  https://github.com/<upstream-owner>/<repo>.git
 Example:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/core
+cd $HOME/dev/core
 git remote rename origin upstream
 git remote add origin https://github.com/kagapa-blr/core.git
 git fetch --all
@@ -234,7 +234,7 @@ Rebase or merge upstream only after reviewing conflicts and local changes. Do no
 This fork of `build_tools` detects the owner from its own remote. Because the remote is `kagapa-blr/build_tools`, a normal desktop command fetches sibling components from `kagapa-blr`:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/tools/linux
+cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
@@ -275,7 +275,7 @@ Trace a feature from the UI action to the JavaScript API and then to native code
 Before editing:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/<repo>
+cd $HOME/dev/<repo>
 git status
 git branch --show-current
 git log -5 --oneline
@@ -319,7 +319,7 @@ Testing guide](quick-build-testing.html).
 The repository includes `quick-build.sh` for common development commands:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 ./quick-build.sh check
 ./quick-build.sh js documenteditor
 ./quick-build.sh native
@@ -345,7 +345,7 @@ build when the new JavaScript must be copied into that final output.
 ### Fast loop
 
 ```bash
-cd /home/ravikumar/Desktop/dev/<repo>
+cd $HOME/dev/<repo>
 git diff --check
 git status --short
 ```
@@ -359,7 +359,7 @@ only after the component change is ready.
 The build files are under `web-apps/build`:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/web-apps/build
+cd $HOME/dev/web-apps/build
 npm install
 npx grunt --help
 ```
@@ -378,7 +378,7 @@ Confirm task names with `npx grunt --help`, then inspect `web-apps/deploy/`.
 ### JavaScript changes in `sdkjs`
 
 ```bash
-cd /home/ravikumar/Desktop/dev/sdkjs
+cd $HOME/dev/sdkjs
 make -n
 make
 ```
@@ -391,7 +391,7 @@ Use `make -n` first to see the commands. Generated files are under
 For a changed JavaScript file:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/sdkjs-forms
+cd $HOME/dev/sdkjs-forms
 node --check path/to/changed-file.js
 git diff --check
 ```
@@ -404,8 +404,8 @@ After a successful build has generated the qmake Makefile, rebuild only the
 desktop application:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/desktop-apps/win-linux
-LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:/home/ravikumar/Desktop/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
+cd $HOME/dev/desktop-apps/win-linux
+LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$HOME/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
   make -f Makefile.linux_64 -j"$(nproc)"
 ```
 
@@ -421,8 +421,8 @@ paths, compiler flags, resources, or linked libraries change.
 Build the affected module when its generated Makefile exists:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/core/Common
-LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:/home/ravikumar/Desktop/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
+cd $HOME/dev/core/Common
+LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$HOME/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
   make -f Makefile.linux_64 -j"$(nproc)"
 ```
 
@@ -435,7 +435,7 @@ their consumers.
 For dictionaries, fonts, templates, and plugins, check paths and filenames:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/<repo>
+cd $HOME/dev/<repo>
 git diff --check
 git status --short
 ```
@@ -446,7 +446,7 @@ generated Desktop Editors output.
 ### Run the existing binary
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/out/linux_64/onlyoffice/desktopeditors
+cd $HOME/dev/build_tools/out/linux_64/onlyoffice/desktopeditors
 LD_LIBRARY_PATH=./ ./DesktopEditors
 ```
 
@@ -462,7 +462,7 @@ validated inside the final desktop package.
 For the final check, preserve local source changes and skip repository updates:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 ./tools/linux/python3/bin/python ./configure.py \
   --branch master \
   --module desktop \
@@ -483,7 +483,7 @@ incremental result unreliable.
 The first Linux run can install or download Python, Qt, CMake, sysroot, and system dependencies:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/tools/linux
+cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
@@ -497,7 +497,7 @@ performed automatically by build_tools after qmake generation.
 ### Full Desktop Editors build
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/tools/linux
+cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
@@ -516,7 +516,7 @@ update repositories -> build dependencies -> configure -> native build -> JavaSc
 Generated output is normally under:
 
 ```text
-/home/ravikumar/Desktop/dev/build_tools/out/linux_64/onlyoffice/desktopeditors/
+$HOME/dev/build_tools/out/linux_64/onlyoffice/desktopeditors/
 ```
 
 ### Run the built application
@@ -524,7 +524,7 @@ Generated output is normally under:
 Run from the active graphical desktop user, not a root shell:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools/out/linux_64/onlyoffice/desktopeditors
+cd $HOME/dev/build_tools/out/linux_64/onlyoffice/desktopeditors
 LD_LIBRARY_PATH=./ ./DesktopEditors
 ```
 
@@ -533,7 +533,7 @@ LD_LIBRARY_PATH=./ ./DesktopEditors
 When all sibling sources are already checked out and you want to preserve local branches:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 ./tools/linux/python3/bin/python ./configure.py \
   --branch master \
   --module desktop \
@@ -552,14 +552,14 @@ Always run the narrowest relevant test first.
 ### General checks
 
 ```bash
-cd /home/ravikumar/Desktop/dev/<repo>
+cd $HOME/dev/<repo>
 git diff --check
 ```
 
 Check JavaScript syntax or repository-defined tests from the repository's `package.json`:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/web-apps
+cd $HOME/dev/web-apps
 npm test
 ```
 
@@ -572,7 +572,7 @@ npm run
 Use the repository's documented Grunt tasks when a change affects generated JavaScript:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/web-apps
+cd $HOME/dev/web-apps
 npm install
 npx grunt --help
 ```
@@ -580,7 +580,7 @@ npx grunt --help
 For `sdkjs`, inspect its build scripts and run the smallest matching build/test task:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/sdkjs
+cd $HOME/dev/sdkjs
 make help 2>/dev/null || true
 cat Makefile
 ```
@@ -594,7 +594,7 @@ For static content repositories such as `dictionaries`, `core-fonts`, and `docum
 Use a clean build when changing build configuration, generated files, compiler settings, or major cross-repository interfaces:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 python3 ./configure.py --clean=1 --module=desktop --update=0 --sysroot=1 \
   --qt-dir "$PWD/tools/linux/qt_build/Qt-5.9.9"
 ./tools/linux/python3/bin/python ./make.py
@@ -611,7 +611,7 @@ Windows package defaults live in `tools/win/package-config.json`. Set `version` 
 After a successful build, create Linux packages from the build_tools root:
 
 ```bash
-cd /home/ravikumar/Desktop/dev/build_tools
+cd $HOME/dev/build_tools
 python3 ./make_package.py \
   --platform linux_x86_64 \
   --targets desktop
@@ -671,7 +671,7 @@ Before distributing a release:
 For every internal build, save:
 
 ```bash
-cd /home/ravikumar/Desktop/dev
+cd $HOME/dev
 for repo in build_tools core sdkjs sdkjs-forms onlyoffice.github.io web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
   printf '%-24s ' "$repo"
   git -C "$repo" rev-parse HEAD
