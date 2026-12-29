@@ -31,3 +31,8 @@
 	path = core-fonts
 	url = https://github.com/kagapa-blr/core-fonts.git
 	branch = master
+[submodule "nudikacheri-plugins"]
+	path = nudikacheri-plugins
+	url = https://github.com/kagapa-blr/nudikacheri-plugins.git
+	branch = master
+	shallow = true

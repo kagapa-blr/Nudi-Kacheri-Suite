@@ -21,7 +21,7 @@ $HOME/dev/
   core/
   sdkjs/
   sdkjs-forms/
-  onlyoffice.github.io/
+  nudikacheri-plugins/
   web-apps/
   dictionaries/
   core-fonts/
@@ -37,7 +37,7 @@ https://github.com/kagapa-blr/build_tools.git
 https://github.com/kagapa-blr/core.git
 https://github.com/kagapa-blr/sdkjs.git
 https://github.com/kagapa-blr/sdkjs-forms.git
-https://github.com/kagapa-blr/onlyoffice.github.io.git
+https://github.com/kagapa-blr/nudikacheri-plugins.git
 https://github.com/kagapa-blr/web-apps.git
 https://github.com/kagapa-blr/dictionaries.git
 https://github.com/kagapa-blr/core-fonts.git
@@ -50,7 +50,7 @@ Check them all:
 
 ```bash
 cd $HOME/dev
-for repo in build_tools core sdkjs sdkjs-forms onlyoffice.github.io web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
+for repo in build_tools core sdkjs sdkjs-forms nudikacheri-plugins web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
   printf '%-24s ' "$repo"
   git -C "$repo" remote get-url origin
   git -C "$repo" branch --show-current
@@ -153,18 +153,17 @@ The Desktop Editors application shell and platform frontend. It supplies the Qt 
 
 Important Linux build areas include `win-linux/`, `win-linux/src/`, `win-linux/ASCDocumentEditor.pro`, and `win-linux/Makefile.linux_64`.
 
-### `onlyoffice.github.io`
+### `nudikacheri-plugins`
 
-Plugin Marketplace and plugin resources. Desktop Editors copies selected plugin content from this repository during deployment.
+Editor plugins. The build copies the plugins listed as `sdkjs-plugin` in `build_tools/defaults` from `sdkjs-plugins/content/` into the application, and stops if a listed plugin is missing. The Plugin Manager in `store/` is included with `plugin-manager="1"`; users install other plugins from it, and it needs an internet connection.
 
 Modify it for:
 
-- marketplace content
 - plugin metadata and plugin resources
 - bundled plugin behavior
 - plugin UI assets
 
-Relevant areas include `store/` and `sdkjs-plugins/`.
+To add a plugin to the application, add its folder name to `sdkjs-plugin` in `build_tools/defaults` and build again.
 
 ### `dictionaries`
 
@@ -264,7 +263,7 @@ Use this routing rule:
 3. If it is specifically form fields or form APIs, start in `sdkjs-forms`.
 4. If it is editor UI, panels, menus, or web application workflow, start in `web-apps`.
 5. If it is the desktop window, native menu, startup, file association, or operating-system integration, start in `desktop-apps` or `desktop-sdk`.
-6. If it is a plugin or marketplace item, start in `onlyoffice.github.io`.
+6. If it is a plugin, start in `nudikacheri-plugins`.
 7. If it is language spelling, fonts, or templates, use `dictionaries`, `core-fonts`, or `document-templates` respectively.
 8. If the change affects fetching, compiling, deployment, packaging, or release automation, modify `build_tools`.
 
@@ -504,7 +503,7 @@ python3 ./automate.py desktop
 For a light source update while developing:
 
 ```bash
-python3 ./automate.py desktop --update-light=1
+python3 ./automate.py desktop --update=1 --update-light=1
 ```
 
 The high-level sequence is:
@@ -608,40 +607,21 @@ Do not delete all source directories as a first troubleshooting step. Record the
 
 Windows package defaults live in `tools/win/package-config.json`. Set `version` to the complete four-part release version (for example, `1.0.0.1`; change it to `1.0.0.2` for the next release). From `build_tools/tools/win`, run `python automate.py desktop` to build the Windows desktop application and package it, or run `python automate.py package` to package existing build output only; the `package` command does not invoke a native or JavaScript build. The package-only command accepts `--version`, `--platform`, `--clean`, and `--no-clean`; these override the config defaults. The same config supplies defaults to the lower-level Windows package scripts and native Windows version metadata. Installer/archive names and installer display labels use the complete four-part version. Advanced Installer keeps the MSI `ProductVersion` field in its supported numeric format while showing the complete release version in Add/Remove Programs. After packaging succeeds, the complete release version is written to `build_tools/version`; failed packaging leaves that file unchanged. Native Windows builds split the configured version into the three-part product version and build number automatically.
 
-After a successful build, create Linux packages from the build_tools root:
+Linux package defaults live in `tools/linux/package-config.json`: the four-part `version`, the platform, and under `branding` the application name, package name, publisher and support addresses. Both package config files are read by `scripts/package_config.py`, which reports missing or invalid values. The version on Linux is independent of the Windows one, so set both when releasing the same version. The installation folder stays `/opt/onlyoffice/desktopeditors`, because the application's own data path uses the same name.
+
+After a successful build, create the Linux packages:
 
 ```bash
-cd $HOME/dev/build_tools
-python3 ./make_package.py \
-  --platform linux_x86_64 \
-  --targets desktop
+cd $HOME/dev/build_tools/tools/linux
+python3 ./automate.py check
+python3 ./automate.py package
 ```
 
-Available package targets are defined by the packaging scripts and commonly include:
-
-```text
-tar
-deb
-rpm
-rpm-suse
-```
-
-Build selected formats:
+This makes `deb` and `tar` packages, and `rpm` and `rpm-suse` packages when `rpmbuild` is installed. To use another version for one run:
 
 ```bash
-python3 ./make_package.py --platform linux_x86_64 --targets desktop tar deb
-python3 ./make_package.py --platform linux_x86_64 --targets desktop rpm rpm-suse
-```
-
-Supply release metadata when needed:
-
-```bash
-python3 ./make_package.py \
-  --platform linux_x86_64 \
-  --targets desktop \
-  --version 9.9.9 \
-  --build 1 \
-  --branch master
+python3 ./automate.py desktop --version=1.0.0.5
+python3 ./automate.py package --version=1.0.0.5
 ```
 
 Inspect artifacts under the desktop packaging directories, commonly:
@@ -672,7 +652,7 @@ For every internal build, save:
 
 ```bash
 cd $HOME/dev
-for repo in build_tools core sdkjs sdkjs-forms onlyoffice.github.io web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
+for repo in build_tools core sdkjs sdkjs-forms nudikacheri-plugins web-apps dictionaries core-fonts desktop-sdk desktop-apps document-templates; do
   printf '%-24s ' "$repo"
   git -C "$repo" rev-parse HEAD
   git -C "$repo" remote get-url origin

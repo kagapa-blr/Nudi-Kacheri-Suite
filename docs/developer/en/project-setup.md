@@ -33,7 +33,7 @@ $HOME/dev/
   core/
   sdkjs/
   sdkjs-forms/
-  onlyoffice.github.io/
+  nudikacheri-plugins/
   web-apps/
   dictionaries/
   core-fonts/
@@ -72,7 +72,7 @@ cd $HOME/dev
 git clone https://github.com/kagapa-blr/core.git core
 git clone https://github.com/kagapa-blr/sdkjs.git sdkjs
 git clone https://github.com/kagapa-blr/sdkjs-forms.git sdkjs-forms
-git clone https://github.com/kagapa-blr/onlyoffice.github.io.git onlyoffice.github.io
+git clone --depth 1 https://github.com/kagapa-blr/nudikacheri-plugins.git nudikacheri-plugins
 git clone https://github.com/kagapa-blr/web-apps.git web-apps
 git clone https://github.com/kagapa-blr/dictionaries.git dictionaries
 git clone https://github.com/kagapa-blr/core-fonts.git core-fonts
@@ -81,7 +81,7 @@ git clone https://github.com/kagapa-blr/desktop-apps.git desktop-apps
 git clone https://github.com/kagapa-blr/document-templates.git document-templates
 ```
 
-The exact repositories used depend on the build module. A desktop build normally needs `core`, `sdkjs`, `web-apps`, `dictionaries`, `core-fonts`, `desktop-sdk`, `desktop-apps`, and `document-templates`.
+The exact repositories used depend on the build module. A desktop build normally needs `core`, `sdkjs`, `web-apps`, `dictionaries`, `core-fonts`, `nudikacheri-plugins`, `desktop-sdk`, `desktop-apps`, and `document-templates`.
 
 ## 4. Create customized repositories under `kagapa-blr`
 
@@ -91,7 +91,7 @@ Create a fork for every component that will contain your changes. Keep the same 
 https://github.com/kagapa-blr/core
 https://github.com/kagapa-blr/sdkjs
 https://github.com/kagapa-blr/sdkjs-forms
-https://github.com/kagapa-blr/onlyoffice.github.io
+https://github.com/kagapa-blr/nudikacheri-plugins
 https://github.com/kagapa-blr/web-apps
 https://github.com/kagapa-blr/dictionaries
 https://github.com/kagapa-blr/core-fonts

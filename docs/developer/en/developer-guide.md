@@ -20,6 +20,7 @@ Nudi Kacheri Suite is maintained by KANNADA GANAKA PRATISTHANA. Its source works
 | `core` | Native document engines and converters (`x2t` and related components) | File parsing, conversion, rendering, import/export, OOXML/ODF/RTF/PDF and other document-format behavior |
 | `core-fonts` | Bundled fonts | Adding or updating fonts shipped with the editors |
 | `dictionaries` | Spell-checking and hyphenation data | Adding or correcting a language dictionary, affix data, thesaurus/hyphenation data, or language package content |
+| `nudikacheri-plugins` | Editor plugins | Changing a plugin shown on the Plugins tab. The plugins that go into the application are listed in `build_tools/defaults` |
 | `build_tools` | Build orchestration, dependency setup, and product build scripts | Building Desktop Editors, preparing dependencies, configuring output, and generating distributable packages |
 
 The `kagapa-blr/*` component repositories are the source of truth for this product unless the team explicitly changes that policy.
@@ -133,7 +134,7 @@ Before changing code, inspect both levels:
 ```bash
 git status --short --branch
 git submodule status --recursive
-for dir in build_tools core core-fonts desktop-apps desktop-sdk dictionaries sdkjs web-apps; do
+for dir in build_tools core core-fonts desktop-apps desktop-sdk dictionaries nudikacheri-plugins sdkjs web-apps; do
   git -C "$dir" status --short --branch
 done
 ```

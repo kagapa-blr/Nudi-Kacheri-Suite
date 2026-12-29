@@ -82,6 +82,7 @@ This repository ties the components together as Git submodules and records the e
 | [core](https://github.com/kagapa-blr/core) | Reading, writing, rendering and converting file formats |
 | [core-fonts](https://github.com/kagapa-blr/core-fonts) | Fonts used by the editors |
 | [dictionaries](https://github.com/kagapa-blr/dictionaries) | Spelling and hyphenation data |
+| [nudikacheri-plugins](https://github.com/kagapa-blr/nudikacheri-plugins) | Editor plugins |
 | [build_tools](https://github.com/kagapa-blr/build_tools) | Build and packaging scripts |
 
 The Kannada conversion library and the [Nudi keyboard engine](https://github.com/kagapa-blr/kannada-nudi-core) are submodules of `desktop-apps`.
