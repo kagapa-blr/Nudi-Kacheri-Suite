@@ -29,7 +29,7 @@ Download official installers from the [latest Nudi Kacheri Suite GitHub release]
    ```
 
 3. Launch Nudi Kacheri Suite from the applications menu.
-4. Open the desktop input-source menu and select the Nudi Kannada input source. If it does not appear immediately, sign out and back in.
+4. The Nudi Kannada keyboard starts with the application. To switch between Kannada and English, add **Nudi Kannada** in **Settings → Keyboard → Input Sources** and press Super+Space.
 
 ## Windows (recommended installer)
 
@@ -53,6 +53,6 @@ If update information cannot be loaded, verify your internet connection and down
 
 - If the application does not start after installation, restart Windows and try again.
 - If Kannada input is missing on Windows, close Nudi Kacheri Suite completely and start it again. If you use security software, check that it has not blocked `Kannada.exe`.
-- If Kannada input is missing on Linux, sign out and back in, then select Nudi from the input-source menu.
+- If Kannada input is missing on Linux, sign out and back in, then start Nudi Kacheri Suite again. If it is still missing, choose **File → Start Nudi Engine** in the document editor to see what is wrong.
 - If a package is rejected, confirm that it matches your operating system and architecture and download it again from the official release.
 - Report reproducible problems through [GitHub Issues](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues), including your OS and application version.

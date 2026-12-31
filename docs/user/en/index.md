@@ -28,7 +28,7 @@ Nudi Kacheri Suite is a free, open-source office suite made for working in Kanna
 ## Typing in Kannada
 
 - **Windows** — the Nudi Kannada keyboard starts with the application and closes when you exit it.
-- **Linux** — choose the Nudi input source from the desktop's input-source menu.
+- **Linux** — the Nudi Kannada keyboard also starts with the application, and your previous keyboard returns when you exit it. To switch between Kannada and English, add **Nudi Kannada** to the desktop's input sources and press Super+Space.
 
 ## Guides by application
 
