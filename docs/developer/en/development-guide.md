@@ -151,7 +151,7 @@ The Desktop Editors application shell and platform frontend. It supplies the Qt 
 - desktop-only UI and platform behavior
 - application branding and shell behavior
 
-Important Linux build areas include `win-linux/`, `win-linux/src/`, `win-linux/ASCDocumentEditor.pro`, and `win-linux/Makefile.linux_64`.
+Important Linux build areas include `win-linux/`, `win-linux/src/`, and `win-linux/ASCDocumentEditor.pro`.
 
 ### `nudikacheri-plugins`
 
@@ -315,31 +315,27 @@ Testing guide](quick-build-testing.html).
 
 ### Quick build helper
 
-The repository includes `quick-build.sh` for common development commands:
+`tools/linux/automate.py` has the same commands as the Windows one, and
+`quick-build.sh` is its short form:
 
 ```bash
 cd $HOME/dev/build_tools
 ./quick-build.sh check
 ./quick-build.sh js documenteditor
 ./quick-build.sh native
+./quick-build.sh all
+./quick-build.sh run documenteditor
 ./quick-build.sh build-run documenteditor
-./quick-build.sh run
 ```
 
-Available commands are `js`, `native`, `all`, `build-run`, `run`, and `check`. Use
-`./quick-build.sh all documenteditor` to build JavaScript and then the native
-desktop application. The helper does not fetch repositories or run the full
-deployment pipeline.
+- `js` builds one editor into `web-apps/deploy/`.
+- `native` builds the C++ code incrementally and stages it in
+  `build_tools/out/linux_64/onlyoffice/desktopeditors/`.
+- `all` builds third-party code, C++ and every editor, then stages the app.
+- `run` rebuilds the editor engine and one editor's interface, puts them into the
+  staged app and starts it. `build-run` does `native` first.
 
-Use `./quick-build.sh build-run documenteditor` for the complete quick loop:
-build the selected JavaScript component, rebuild the native desktop executable,
-copy that executable into the deployed runtime, and launch DesktopEditors.
-
-`js` writes generated files into `web-apps/deploy/`; `native` writes the
-incremental executable under `desktop-apps/win-linux/build/linux_64/`. The
-`run` command launches the previously deployed binary under
-`build_tools/out/linux_64/onlyoffice/desktopeditors/`, so use a full integration
-build when the new JavaScript must be copied into that final output.
+None of these commands updates repositories or creates packages.
 
 ### Fast loop
 
@@ -399,35 +395,30 @@ Then run the relevant consuming Grunt task from `web-apps/build`.
 
 ### Desktop shell changes in `desktop-apps`
 
-After a successful build has generated the qmake Makefile, rebuild only the
-desktop application:
+After a first full build, rebuild only the desktop application and the libraries
+that it uses:
 
 ```bash
-cd $HOME/dev/desktop-apps/win-linux
-LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$HOME/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
-  make -f Makefile.linux_64 -j"$(nproc)"
+cd $HOME/dev
+ninja -C .build/native ASCDocumentEditor
 ```
 
-The library path is required because the sysroot GCC frontend uses legacy
-libraries such as `libisl.so.15`. Keep host libraries first so host tools and
-newer runtime libraries do not load the sysroot's old `libstdc++.so.6`.
-
-Regenerate the Makefile through build_tools when the `.pro` file, include
-paths, compiler flags, resources, or linked libraries change.
+The desktop application uses Qt 6 and the compiler of your system, not the sysroot.
+When a `.pro` or `.pri` file changes, run `./quick-build.sh native` instead: it
+runs qmake again and stages the result.
 
 ### Native changes in `core`
 
-Build the affected module when its generated Makefile exists:
+Every project of `build_tools/sln.json` is a target with the name of its `.pro`
+file, for example:
 
 ```bash
-cd $HOME/dev/core/Common
-LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$HOME/dev/build_tools/tools/linux/sysroot/ubuntu16-amd64-sysroot/usr/lib/x86_64-linux-gnu" \
-  make -f Makefile.linux_64 -j"$(nproc)"
+ninja -C .build/native doctrenderer X2tConverter
 ```
 
-Use the matching module directory for changes in `PdfFile`, `DocxRenderer`,
-`UnicodeConverter`, or another core component. Rebuild dependencies before
-their consumers.
+Ninja builds the libraries that a target needs first. The compiler of the sysroot
+needs legacy libraries such as `libisl.so.15`; the generated file
+`.build/native/sysroot-env.sh` sets the paths for it.
 
 ### Static content changes
 
@@ -468,7 +459,8 @@ cd $HOME/dev/build_tools
   --sysroot 1 \
   --update 0 \
   --clean 0 \
-  --qt-dir "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
+  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
@@ -486,7 +478,11 @@ cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
-The current setup uses the Ubuntu 16 compatibility sysroot for target compilation and host libraries first so Ubuntu 26.04 tools such as `ninja` continue to run.
+The core and the third-party libraries are built with the Ubuntu 16 compatibility sysroot (GCC 5.4) and the qmake of Qt 5.9.9 (`--qt-dir-sysroot`), with host libraries first so Ubuntu 26.04 tools such as `ninja` continue to run.
+
+The projects that use Qt (`videoplayerlib`, `qtascdocumentscore` and `ASCDocumentEditor`) are built with the compiler of your system and Qt 6.12.1 (`--qt-dir`), the same version as on Windows, because Qt 6 needs a newer compiler than the sysroot has. The packages therefore need a system at least as new as the one they were built on.
+
+As on Windows, all C++ projects are built in one Ninja graph. `scripts/build_native_linux.py` writes it to `.build/native/build.ninja` from the makefiles of qmake. Set `NUDI_NATIVE_MAKE=1` to build with make, project by project, instead.
 
 On Ubuntu 26.04, qmake-generated Linux Makefiles also replace the legacy
 sysroot `libGL.so` with `/usr/lib/x86_64-linux-gnu/libGL.so`. The old Ubuntu 16
@@ -538,7 +534,8 @@ cd $HOME/dev/build_tools
   --module desktop \
   --sysroot 1 \
   --update 0 \
-  --qt-dir "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
+  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
@@ -595,7 +592,8 @@ Use a clean build when changing build configuration, generated files, compiler s
 ```bash
 cd $HOME/dev/build_tools
 python3 ./configure.py --clean=1 --module=desktop --update=0 --sysroot=1 \
-  --qt-dir "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
+  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
