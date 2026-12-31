@@ -149,6 +149,23 @@ jobs:
               }
             }
           }
+
+          # The Linux package is optional. The Linux application only opens its download link.
+          $versionPattern = [regex]::Escape($version) + '|' + [regex]::Escape($version -replace '\.(\d+)$', '-$1')
+          $debPackages = @($release.assets | Where-Object {
+            $_.name -match "(?i)^nudi-kacheri-suite[_-]($versionPattern)[_-].*(amd64|x64|x86_64)\.deb$"
+          })
+          if ($debPackages.Count -eq 1) {
+            $feed.package.linux_64 = @{
+              deb = @{
+                url = $debPackages[0].browser_download_url
+                size = [string]$debPackages[0].size
+              }
+            }
+          } else {
+            Write-Warning "Found $($debPackages.Count) Linux .deb packages in release $tag; Linux users are not told about this version."
+          }
+
           $feedPath = Join-Path $work 'appcast.json'
           $feed | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $feedPath -Encoding utf8
 

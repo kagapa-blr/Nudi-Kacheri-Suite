@@ -209,6 +209,7 @@ Keep these stages in order. Do not test automatic updates before the feed has be
    - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.7z`
 5. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
 6. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
+   To tell Linux users about the version too, upload the package `nudi-kacheri-suite_<version>_amd64.deb` (without the `-help` and `-dbgsym` packages) before you publish. A package name such as `nudi-kacheri-suite_1.0.0-5_amd64.deb` is recognized as version 1.0.0.5. If no `.deb` is in the release, Linux users are not notified.
 7. Publish the release. Publishing automatically triggers the update-feed workflow; it only processes the latest published release and refuses to generate a feed for an older release.
 8. Wait for **Publish desktop update feed** to finish successfully. It downloads the release assets, records file sizes, calculates MD5 hashes, uploads `appcast.json`, and verifies that the uploaded asset is non-empty. If the release workflow was skipped or failed, use **Actions → Publish desktop update feed → Run workflow** with the exact tag.
 9. Verify that this URL is available before testing the application:
@@ -223,7 +224,9 @@ The Windows update service fetches the public feed from:
 
 `https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
 
-The feed contains the release version and Windows package entries similar to:
+The Linux application reads the same feed directly with `curl` (`win-linux/src/platform_linux/cupdatemanager.cpp`). It compares the versions, and **Download update** opens the link of the `.deb` package in the browser. The user installs the package.
+
+The feed contains the release version and package entries similar to:
 
 ```json
 {
@@ -241,12 +244,18 @@ The feed contains the release version and Windows package entries similar to:
         "md5": "...",
         "size": "..."
       }
+    },
+    "linux_64": {
+      "deb": {
+        "url": "https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/download/v1.0.0.5/nudi-kacheri-suite_1.0.0-5_amd64.deb",
+        "size": "..."
+      }
     }
   }
 }
 ```
 
-The application sends its current version, package type, architecture, and any previously downloaded package information to the update service. The service compares versions and selects the package as follows:
+On Windows, the application sends its current version, package type, architecture, and any previously downloaded package information to the update service. The service compares versions and selects the package as follows:
 
 - Installed Windows builds use the `iss` installer entry when it is valid for the current version.
 - The `archive` entry describes the ZIP package. Portable copies are updated by hand for now.

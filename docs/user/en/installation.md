@@ -45,6 +45,7 @@ The release may also include a portable `.zip` or `.7z` archive. Extract the arc
 Use **About → Check for updates** inside the application. When an update is available, the application shows the version and asks before it downloads or installs it. Save your work first.
 
 - **From version 1.0.0.3 or older**: download and run the new installer once. Later versions can then update from inside the application.
+- **Ubuntu Linux**: **Download update** opens the download of the new `.deb` package in your browser. Install it as described above.
 - **Portable copy**: download the new ZIP and extract it to a new folder.
 
 If update information cannot be loaded, verify your internet connection and download the matching Windows or Ubuntu package from the [GitHub Releases page](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest).
@@ -53,6 +54,6 @@ If update information cannot be loaded, verify your internet connection and down
 
 - If the application does not start after installation, restart Windows and try again.
 - If Kannada input is missing on Windows, close Nudi Kacheri Suite completely and start it again. If you use security software, check that it has not blocked `Kannada.exe`.
-- If Kannada input is missing on Linux, sign out and back in, then start Nudi Kacheri Suite again. If it is still missing, choose **File → Start Nudi Engine** in the document editor to see what is wrong.
+- If Kannada input is missing on Linux, sign out and back in, then start Nudi Kacheri Suite again. If it is still missing, check that the `ibus` and `ibus-gtk3` packages are installed.
 - If a package is rejected, confirm that it matches your operating system and architecture and download it again from the official release.
 - Report reproducible problems through [GitHub Issues](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues), including your OS and application version.
