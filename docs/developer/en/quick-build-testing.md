@@ -74,7 +74,7 @@ Close Desktop Editors first: the command also stages the result into `build_tool
 | --- | --- |
 | `NUDI_NATIVE_TARGETS` | Build only these targets and their dependencies |
 | `NUDI_BUILD_JOBS` | Number of parallel jobs. Default: one per CPU, limited by free memory |
-| `NUDI_KEEP_GOING` | `0` reports all errors instead of stopping at the first one |
+| `NUDI_KEEP_GOING` | `0` reports all errors (default on Linux), `1` stops at the first one (default on Windows) |
 
 Validate the specific format path with representative files: open/import, edit if applicable, save/export, and reopen/round-trip the result. A UI-only smoke test does not verify a document-engine change.
 
