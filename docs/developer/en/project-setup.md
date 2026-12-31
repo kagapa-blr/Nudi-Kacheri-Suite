@@ -174,13 +174,12 @@ python3 ./automate.py desktop
 For an incremental local Nudi Kacheri Suite build and launch, use:
 
 ```bash
-cd $HOME/dev/build_tools
-./quick-build.sh build-run
+cd $HOME/dev/build_tools/tools/linux
+python3 ./automate.py build-run
 ```
 
-The command also builds and registers the Nudi IBus engine for the current user,
-then launches DesktopEditors directly. It does not add an application-menu
-launcher or require system-wide installation.
+The command starts DesktopEditors from the build folder. It does not add an
+application-menu launcher or register the Nudi IBus engine: the packages do that.
 
 When `build_tools` itself is cloned from `kagapa-blr`, it automatically derives
 that owner and fetches component repositories from

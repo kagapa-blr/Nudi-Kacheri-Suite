@@ -313,27 +313,24 @@ smallest check that can prove your change works. For the Windows quick-build
 commands and the frontend/native testing split, see the [Quick Build and
 Testing guide](quick-build-testing.html).
 
-### Quick build helper
+### Quick builds on Linux
 
-`tools/linux/automate.py` has the same commands as the Windows one, and
-`quick-build.sh` is its short form:
+`tools/linux/automate.py` is the entry point for every build:
 
 ```bash
-cd $HOME/dev/build_tools
-./quick-build.sh check
-./quick-build.sh js documenteditor
-./quick-build.sh native
-./quick-build.sh all
-./quick-build.sh run documenteditor
-./quick-build.sh build-run documenteditor
+cd $HOME/dev/build_tools/tools/linux
+python3 ./automate.py check
+python3 ./automate.py build-run
+python3 ./automate.py run
 ```
 
-- `js` builds one editor into `web-apps/deploy/`.
-- `native` builds the C++ code incrementally and stages it in
+- `build-run` builds only what changed since the last build, stages it and starts
+  the app. `--editor=documenteditor` limits the editors to one.
+- `run` starts the app that is already built, without building anything.
+- `native` builds the changed C++ code and stages it in
   `build_tools/out/linux_64/onlyoffice/desktopeditors/`.
-- `all` builds third-party code, C++ and every editor, then stages the app.
-- `run` rebuilds the editor engine and one editor's interface, puts them into the
-  staged app and starts it. `build-run` does `native` first.
+- `js --editor=documenteditor` builds one editor into `web-apps/deploy/`.
+- `all` builds everything without cleaning first.
 
 None of these commands updates repositories or creates packages.
 
@@ -404,7 +401,7 @@ ninja -C .build/native ASCDocumentEditor
 ```
 
 The desktop application uses Qt 6 and the compiler of your system, not the sysroot.
-When a `.pro` or `.pri` file changes, run `./quick-build.sh native` instead: it
+When a `.pro` or `.pri` file changes, run `automate.py native` instead: it
 runs qmake again and stages the result.
 
 ### Native changes in `core`
@@ -459,8 +456,7 @@ cd $HOME/dev/build_tools
   --sysroot 1 \
   --update 0 \
   --clean 0 \
-  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
-  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
@@ -478,7 +474,7 @@ cd $HOME/dev/build_tools/tools/linux
 python3 ./automate.py desktop
 ```
 
-The core and the third-party libraries are built with the Ubuntu 16 compatibility sysroot (GCC 5.4) and the qmake of Qt 5.9.9 (`--qt-dir-sysroot`), with host libraries first so Ubuntu 26.04 tools such as `ninja` continue to run.
+The core and the third-party libraries are built with the Ubuntu 16 compatibility sysroot (GCC 5.4), with host libraries first so Ubuntu 26.04 tools such as `ninja` continue to run.
 
 The projects that use Qt (`videoplayerlib`, `qtascdocumentscore` and `ASCDocumentEditor`) are built with the compiler of your system and Qt 6.12.1 (`--qt-dir`), the same version as on Windows, because Qt 6 needs a newer compiler than the sysroot has. The packages therefore need a system at least as new as the one they were built on.
 
@@ -534,8 +530,7 @@ cd $HOME/dev/build_tools
   --module desktop \
   --sysroot 1 \
   --update 0 \
-  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
-  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
@@ -592,8 +587,7 @@ Use a clean build when changing build configuration, generated files, compiler s
 ```bash
 cd $HOME/dev/build_tools
 python3 ./configure.py --clean=1 --module=desktop --update=0 --sysroot=1 \
-  --qt-dir "$PWD/tools/linux/qt_build/6.12.1" \
-  --qt-dir-sysroot "$PWD/tools/linux/qt_build/Qt-5.9.9"
+  --qt-dir "$PWD/tools/linux/qt_build/6.12.1"
 ./tools/linux/python3/bin/python ./make.py
 ```
 
