@@ -14,20 +14,21 @@ This portal contains the English-only technical documentation for contributors a
 - [Project setup](en/project-setup.html) — prepare the repository workspace and component remotes.
 - [Developer guide](en/developer-guide.html) — understand the repository map, change routing, submodules, testing, and release responsibilities.
 - [Development and packaging guide](en/development-guide.html) — configure builds, package the desktop application, and troubleshoot build output.
+- [Release guide](en/release-guide.html) — build, test, upload and publish a release.
 - [Writing user guides](en/writing-user-guides.html) — fill in the Kannada and English guide pages.
 - [Quick build and testing](en/quick-build-testing.html) — select the smallest Windows validation command for a change.
 
 ## Release and automatic updates
 
-The [Developer guide](en/developer-guide.html#windows-release-and-automatic-updates) documents the complete Windows release sequence:
+Releases are made by hand for every operating system. Read the [Release guide](en/release-guide.html) before you upload any file to GitHub:
 
-1. Update the version and build the application.
-2. Package the installer and ZIP archive.
-3. Upload the assets to the matching GitHub Release.
-4. Publish the release and wait for **Publish desktop update feed**.
-5. Verify `appcast.json` before testing **About → Check for updates**.
+1. Set the version and build the packages on Windows and Ubuntu.
+2. Test the packages and note their checksums.
+3. Write the release notes.
+4. Create a **draft** release, upload the files and check them.
+5. Publish, wait for **Publish desktop update feed**, and test **About → Check for updates**.
 
-The update feed workflow runs automatically for published releases and for pushes to `master`. It calculates package hashes, uploads `appcast.json`, and verifies the published feed.
+The workflow makes only `appcast.json`, the file that announces the update. It runs when a release is published and on every push to `master`.
 
 ## Language policy
 

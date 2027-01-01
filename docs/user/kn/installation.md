@@ -25,7 +25,7 @@ lang: kn
    ```bash
    cd ~/Downloads
    sudo apt update
-   sudo apt install ./Nudi-Kacheri-Suite*.deb
+   sudo apt install ./nudi-kacheri-suite_*.deb
    ```
 
 3. ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೆನುವಿನಿಂದ ನುಡಿ ಕಚೇರಿ ಸೂಟ್ ತೆರೆಯಿರಿ.

@@ -625,7 +625,7 @@ desktop-apps/package/rpm/build/RPMS/
 desktop-apps/package/rpm-suse/build/RPMS/
 ```
 
-Before distributing a release:
+To upload the packages to GitHub, follow the [Release guide](release-guide.html). Before distributing a release:
 
 1. Build from clean, known commits in every component repository.
 2. Record the `build_tools` commit and every component commit.

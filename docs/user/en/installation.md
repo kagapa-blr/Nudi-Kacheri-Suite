@@ -25,7 +25,7 @@ Download official installers from the [latest Nudi Kacheri Suite GitHub release]
    ```bash
    cd ~/Downloads
    sudo apt update
-   sudo apt install ./Nudi-Kacheri-Suite*.deb
+   sudo apt install ./nudi-kacheri-suite_*.deb
    ```
 
 3. Launch Nudi Kacheri Suite from the applications menu.

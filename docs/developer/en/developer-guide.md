@@ -183,40 +183,11 @@ Always test the complete user path after a cross-repository change: launch the d
 
 ## Windows release and automatic updates
 
-Windows release artifacts are generated below the `desktop-apps\package` directory on the build machine:
+Releases are made by hand: a maintainer builds, tests and uploads the packages of each system. Follow the [Release guide](release-guide.html) **before** you upload an `.exe`, `.zip`, `.7z` or `.deb` file to GitHub. It has the file names, the tests and the steps for the draft, the release notes and publishing.
 
-| Location | Artifact | Purpose |
-| --- | --- | --- |
-| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-<version>-win-x64.exe` | Primary installer for normal installed Windows applications. The older `...-x64.exe` name is also accepted by the feed workflow. |
-| `desktop-apps\package\inno` | `Nudi-Kacheri-Suite-Standalone-<version>-win-x64.exe` | Optional installer that includes the offline help files. The feed workflow ignores it. |
-| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.zip` | ZIP archive for portable copies. The update feed also needs it. |
-| `desktop-apps\package\zip` | `Nudi-Kacheri-Suite-<version>-win-x64.7z` | Optional smaller/manual-download archive. The feed workflow converts it to ZIP only when no ZIP was uploaded. |
+After publishing, the **Publish desktop update feed** workflow makes `appcast.json` for the latest release. If only a `.7z` archive was uploaded, it also makes the `.zip`. It does not build packages or write release notes.
 
-The safest release should contain the installer, ZIP, and 7z assets. The installer updates installed copies. Portable copies cannot update themselves yet, so their users download the new ZIP. The packages are not digitally signed yet: the updater accepts an unsigned installer only from this project's GitHub releases, after checking its hash.
-
-### Release checklist and pipeline order
-
-Keep these stages in order. Do not test automatic updates before the feed has been generated and verified.
-
-1. Set `version` in `build_tools\tools\win\package-config.json` and use the matching release tag, for example `v1.0.0.5`.
-2. Push the source and documentation changes to `master`. The update-feed workflow validates the latest published release on every `master` push; it does not replace the package build or release upload.
-3. Build the Windows packages. Confirm that the expected files exist in:
-   - `<repository>\desktop-apps\package\inno`
-   - `<repository>\desktop-apps\package\zip`
-4. Confirm the version and architecture in every filename. Prefer the `-win-x64` naming convention:
-   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.exe`
-   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.zip`
-   - `Nudi-Kacheri-Suite-1.0.0.5-win-x64.7z`
-5. Create or open the GitHub release for the exact tag. Upload the Windows `.exe` from `package\inno` directly to the release Assets section.
-6. Upload the `.zip` and optional `.7z` files from `package\zip` to the same release. Keep one installer and one ZIP for the target version; one additional 7z asset is optional. Duplicate old and new names can make the feed workflow reject the release.
-   To tell Linux users about the version too, upload the package `nudi-kacheri-suite_<version>_amd64.deb` (without the `-help` and `-dbgsym` packages) before you publish. A package name such as `nudi-kacheri-suite_1.0.0-5_amd64.deb` is recognized as version 1.0.0.5. If no `.deb` is in the release, Linux users are not notified.
-7. Publish the release. Publishing automatically triggers the update-feed workflow; it only processes the latest published release and refuses to generate a feed for an older release.
-8. Wait for **Publish desktop update feed** to finish successfully. It downloads the release assets, records file sizes, calculates MD5 hashes, uploads `appcast.json`, and verifies that the uploaded asset is non-empty. If the release workflow was skipped or failed, use **Actions → Publish desktop update feed → Run workflow** with the exact tag.
-9. Verify that this URL is available before testing the application:
-   `https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json`
-10. Install or launch the released application and use **About → Check for updates**. Test both the same-version result and an upgrade from the previous version. Versions 1.0.0.3 and older cannot install an unsigned update, so their users must run the new installer once.
-
-If the workflow reports that an archive is missing, upload the ZIP from `package\zip` and rerun it. If only a 7z archive is available, the workflow can convert it to ZIP, but uploading the generated ZIP directly is preferred and avoids an extra conversion step.
+The packages are not digitally signed yet: the updater accepts an unsigned installer only from this project's GitHub releases, after checking its hash. Portable copies cannot update themselves yet, so their users download the new ZIP.
 
 ### How the update feed works
 
