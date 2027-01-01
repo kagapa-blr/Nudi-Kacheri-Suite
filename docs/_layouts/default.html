@@ -18,7 +18,7 @@
         <span data-lang="kn">ನುಡಿ ಕಚೇರಿ ಸೂಟ್</span>
         <span data-lang="en">Nudi Kacheri Suite</span>
       </a>
-      <nav class="main-nav" aria-label="Primary Navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
         <a href="{{ '/index.kn.html' | relative_url }}" data-lang="kn">ಮುಖಪುಟ</a>
         <a href="{{ '/index.en.html' | relative_url }}" data-lang="en">Home</a>
 
@@ -30,15 +30,20 @@
 
         <a href="{{ '/developer/index.html' | relative_url }}">Developer Docs</a>
 
-        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
-          English
-        </button>
-
         <a class="nav-cta" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases" target="_blank" rel="noopener">
           <span data-lang="kn">ಬಿಡುಗಡೆಗಳು ↗</span>
           <span data-lang="en">Releases ↗</span>
         </a>
       </nav>
+
+      <div class="nav-tools">
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+          English
+        </button>
+        <button type="button" id="menu-toggle" class="menu-btn" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -138,6 +143,25 @@
           window.location.href = getSwappedUrl(nextLang);
         });
       }
+
+      // the menu of small screens
+      const header = document.querySelector('.site-header');
+      const menuBtn = document.getElementById('menu-toggle');
+      function openMenu(open) {
+        header.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+      menuBtn.setAttribute('aria-label', currentLang === 'kn' ? 'ಮೆನು' : 'Menu');
+      menuBtn.addEventListener('click', () => openMenu(!header.classList.contains('menu-open')));
+      document.addEventListener('click', (event) => {
+        if (!header.contains(event.target)) openMenu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+          openMenu(false);
+          menuBtn.focus();
+        }
+      });
     })();
   </script>
 </body>

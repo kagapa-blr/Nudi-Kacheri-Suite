@@ -1,0 +1,12 @@
+---
+layout: default
+title: Home
+permalink: /
+---
+{% comment %} Shows the language that the visitor used last, Kannada at first {% endcomment %}
+<div data-lang="kn">
+{% include home.html lang="kn" %}
+</div>
+<div data-lang="en" class="lang-hidden">
+{% include home.html lang="en" %}
+</div>

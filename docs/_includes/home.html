@@ -1,0 +1,82 @@
+{% comment %} The main page in one language: include home.html lang="kn" or lang="en" {% endcomment %}
+{% assign lang = include.lang %}
+<div class="home">
+  <section class="home-hero">
+    <div class="home-intro">
+      <h1>{% if lang == "kn" %}ನುಡಿ ಕಚೇರಿ ಸೂಟ್{% else %}Nudi Kacheri Suite{% endif %}</h1>
+      <p class="home-lead">{% if lang == "kn" %}ಕನ್ನಡ ಕೆಲಸಗಳಿಗಾಗಿ ರೂಪಿಸಲಾದ ಉಚಿತ, ಮುಕ್ತ ಮೂಲ ಕಚೇರಿ ಸೂಟ್. ದಸ್ತಾವೇಜು, ಲೆಕ್ಕಪತ್ರ, ಪ್ರಸ್ತುತಿ ಮತ್ತು PDF ಕಡತಗಳನ್ನು ಸಂಪಾದಿಸಿ, ನುಡಿ ಕೀಬೋರ್ಡ್ ಬಳಸಿ ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.{% else %}A free, open-source office suite made for working in Kannada. Edit documents, spreadsheets, presentations and PDF files, and type in Kannada with the Nudi keyboard.{% endif %}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest" target="_blank" rel="noopener">{% if lang == "kn" %}ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ{% else %}Download{% endif %}</a>
+        <a class="btn-secondary" href="{{ '/user/' | append: lang | append: '/installation.html' | relative_url }}">{% if lang == "kn" %}ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ{% else %}Installation guide{% endif %}</a>
+      </div>
+      <p class="home-note">{% if lang == "kn" %}Windows 10 ಮತ್ತು 11 (64-bit), Ubuntu/Debian Linux. ಸ್ಥಾಪಿಸಿದ ನಂತರ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.{% else %}For Windows 10 and 11 (64-bit) and Ubuntu/Debian Linux. Works without internet once installed.{% endif %}</p>
+    </div>
+
+    <ul class="home-apps">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1d4ed8"/><path d="M12 13h16M12 18h16M12 23h16M12 28h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+        <div><strong>{% if lang == "kn" %}ದಸ್ತಾವೇಜು ಸಂಪಾದಕ{% else %}Document Editor{% endif %}</strong><span>{% if lang == "kn" %}ಪತ್ರಗಳು, ವರದಿಗಳು ಮತ್ತು ಇತರ ದಸ್ತಾವೇಜುಗಳು{% else %}Letters, reports and other documents{% endif %}</span></div>
+        <code>.docx</code>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#15803d"/><path d="M11 12h18v16H11zM11 17.5h18M11 22.5h18M17.5 12v16" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/></svg>
+        <div><strong>{% if lang == "kn" %}ಲೆಕ್ಕಪತ್ರ ಸಂಪಾದಕ{% else %}Spreadsheet Editor{% endif %}</strong><span>{% if lang == "kn" %}ಕೋಷ್ಟಕಗಳು, ಸೂತ್ರಗಳು ಮತ್ತು ಚಾರ್ಟ್‌ಗಳು{% else %}Tables, formulas and charts{% endif %}</span></div>
+        <code>.xlsx</code>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#c2410c"/><path d="M10 12h20v13H10zM20 25v4M15 29h10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <div><strong>{% if lang == "kn" %}ಪ್ರಸ್ತುತಿ ಸಂಪಾದಕ{% else %}Presentation Editor{% endif %}</strong><span>{% if lang == "kn" %}ಸ್ಲೈಡ್‌ಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಪ್ರದರ್ಶಿಸಿ{% else %}Create and show slides{% endif %}</span></div>
+        <code>.pptx</code>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#b91c1c"/><path d="M13 10h9l6 6v14H13zM22 10v6h6M17 22h7M17 26h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <div><strong>{% if lang == "kn" %}PDF ಸಂಪಾದಕ{% else %}PDF Editor{% endif %}</strong><span>{% if lang == "kn" %}PDF ಕಡತಗಳು ಮತ್ತು ನಮೂನೆಗಳು{% else %}PDF files and forms{% endif %}</span></div>
+        <code>.pdf</code>
+      </li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <h2>{% if lang == "kn" %}ಕನ್ನಡಕ್ಕಾಗಿಯೇ ರೂಪಿಸಲಾಗಿದೆ{% else %}Made for Kannada{% endif %}</h2>
+    <div class="home-features">
+      <div>
+        <h3>{% if lang == "kn" %}ನುಡಿ ಕೀಬೋರ್ಡ್{% else %}Nudi keyboard{% endif %}</h3>
+        <p>{% if lang == "kn" %}ಪರಿಚಿತ ನುಡಿ ಕೀ ವಿನ್ಯಾಸ. ಅಪ್ಲಿಕೇಶನ್ ಜೊತೆಗೆ ತಾನಾಗಿಯೇ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ ಮತ್ತು ಯೂನಿಕೋಡ್‌ನಲ್ಲಿ ಬರೆಯುತ್ತದೆ.{% else %}The familiar Nudi key layout. It starts with the application and writes Unicode text.{% endif %}</p>
+      </div>
+      <div>
+        <h3>{% if lang == "kn" %}ಕನ್ನಡ ಪರಿವರ್ತನೆ{% else %}Kannada conversion{% endif %}</h3>
+        <p>{% if lang == "kn" %}ಹಳೆಯ ನುಡಿ ASCII ಪಠ್ಯವನ್ನು ಯೂನಿಕೋಡ್‌ಗೆ ಮತ್ತು ಯೂನಿಕೋಡ್ ಪಠ್ಯವನ್ನು ASCII ಗೆ ಪರಿವರ್ತಿಸಿ.{% else %}Convert older Nudi ASCII text to Unicode, and Unicode back to ASCII.{% endif %}</p>
+      </div>
+      <div>
+        <h3>{% if lang == "kn" %}ಕನ್ನಡ ಫಾಂಟ್‌ಗಳು{% else %}Kannada fonts{% endif %}</h3>
+        <p>{% if lang == "kn" %}ನುಡಿ ಮತ್ತು Noto Sans Kannada ಫಾಂಟ್‌ಗಳು ಅಪ್ಲಿಕೇಶನ್ ಜೊತೆಗೇ ಬರುತ್ತವೆ.{% else %}Nudi and Noto Sans Kannada fonts are included.{% endif %}</p>
+      </div>
+      <div>
+        <h3>{% if lang == "kn" %}ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್{% else %}Kannada and English{% endif %}</h3>
+        <p>{% if lang == "kn" %}ಅಪ್ಲಿಕೇಶನ್‌ನ ಪರದೆ ಮತ್ತು ಕಾಗುಣಿತ ಪರಿಶೀಲನೆ ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯ.{% else %}The interface and spell checking are available in both languages.{% endif %}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <h2>{% if lang == "kn" %}ದಾಖಲೆಗಳು{% else %}Documentation{% endif %}</h2>
+    <div class="home-links">
+      <a href="{{ '/user/' | append: lang | append: '/index.html' | relative_url }}">
+        <strong>{% if lang == "kn" %}ಬಳಕೆದಾರ ಮಾರ್ಗದರ್ಶಿ{% else %}User guide{% endif %}</strong>
+        <span>{% if lang == "kn" %}ಅಪ್ಲಿಕೇಶನ್‌ನ ಪರಿಚಯ, ಕನ್ನಡ ಟೈಪಿಂಗ್ ಮತ್ತು ನವೀಕರಣ{% else %}Overview, typing in Kannada and updates{% endif %}</span>
+      </a>
+      <a href="{{ '/user/' | append: lang | append: '/installation.html' | relative_url }}">
+        <strong>{% if lang == "kn" %}ಸ್ಥಾಪನೆ ಮಾರ್ಗದರ್ಶಿ{% else %}Installation guide{% endif %}</strong>
+        <span>{% if lang == "kn" %}Windows ಮತ್ತು Ubuntu ನಲ್ಲಿ ಹಂತ ಹಂತವಾಗಿ ಸ್ಥಾಪಿಸಿ{% else %}Step by step on Windows and Ubuntu{% endif %}</span>
+      </a>
+      <a href="{{ '/developer/index.html' | relative_url }}">
+        <strong>{% if lang == "kn" %}ಡೆವಲಪರ್ ದಾಖಲೆಗಳು{% else %}Developer documentation{% endif %}</strong>
+        <span>{% if lang == "kn" %}ಬಿಲ್ಡ್, ಪ್ಯಾಕೇಜ್ ಮತ್ತು ಬಿಡುಗಡೆ (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ){% else %}Build, package and release the suite{% endif %}</span>
+      </a>
+      <a href="https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues" target="_blank" rel="noopener">
+        <strong>{% if lang == "kn" %}ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ{% else %}Report a problem{% endif %}</strong>
+        <span>{% if lang == "kn" %}GitHub ನಲ್ಲಿ ಸಮಸ್ಯೆ ಅಥವಾ ಸಲಹೆ ತಿಳಿಸಿ{% else %}Send a problem or a suggestion on GitHub{% endif %}</span>
+      </a>
+    </div>
+  </section>
+</div>
