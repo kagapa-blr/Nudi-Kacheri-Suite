@@ -22,10 +22,10 @@ This portal contains the English-only technical documentation for contributors a
 
 Releases are made by hand for every operating system. Read the [Release guide](en/release-guide.html) before you upload any file to GitHub:
 
-1. Set the version and build the packages on Windows and Ubuntu.
-2. Test the packages and note their checksums.
-3. Write the release notes.
-4. Create a **draft** release, upload the files and check them.
+1. Set the same version in both `package-config.json` files.
+2. Run `automate.py desktop` on Windows and on Ubuntu. It builds everything and names the files.
+3. Test the files from `desktop-apps/package`.
+4. Create a **draft** release with the tag `v<version>`, for example `v1.0.0.5`, and upload the files.
 5. Publish, wait for **Publish desktop update feed**, and test **About → Check for updates**.
 
 The workflow makes only `appcast.json`, the file that announces the update. It runs when a release is published and on every push to `master`.
