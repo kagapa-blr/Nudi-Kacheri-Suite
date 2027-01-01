@@ -73,6 +73,8 @@ lang: kn
 
 ಸಮಸ್ಯೆ ವರದಿ ಮಾಡುವ ಮೊದಲು ನಿಮ್ಮ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್, ಅಪ್ಲಿಕೇಶನ್ ಆವೃತ್ತಿ, ಬಳಸಿದ ಸಂಪಾದಕ ಮತ್ತು ಸಮಸ್ಯೆಯನ್ನು ಮರುಉತ್ಪಾದಿಸುವ ಹಂತಗಳನ್ನು ದಾಖಲೆ ಮಾಡಿ. ಮರುಉತ್ಪಾದಿಸಬಹುದಾದ ಸಮಸ್ಯೆಗಳನ್ನು [GitHub Issues](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues) ಮೂಲಕ ವರದಿ ಮಾಡಿ.
 
+ಪ್ರಶ್ನೆಗಳು, ಸಲಹೆಗಳು ಮತ್ತು ಅಭಿವೃದ್ಧಿಗಾರರನ್ನು ಸಂಪರ್ಕಿಸಲು ಕೂಡ ಇದೇ ಪುಟವನ್ನು ಬಳಸಿ. [kagapa@gmail.com](mailto:kagapa@gmail.com) ಅಥವಾ [techkagapa@gmail.com](mailto:techkagapa@gmail.com) ವಿಳಾಸಕ್ಕೆ ಇಮೇಲ್ ಕೂಡ ಕಳುಹಿಸಬಹುದು.
+
 ## ಸಂಬಂಧಿತ ಸಂಪನ್ಮೂಲಗಳು
 
 - [ಸ್ಥಾಪನೆ ಸೂಚನೆಗಳು](installation.html)

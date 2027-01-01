@@ -121,7 +121,8 @@ More detail:
 
 ## Get involved
 
-- **Found a problem or have an idea?** Open an [issue](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues). Include your operating system, the application version and the steps that show the problem.
+- **Found a problem, have a suggestion or want to contact the developers?** Open an [issue](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues). Include your operating system, the application version and the steps that show the problem.
+- **Prefer email?** Write to [kagapa@gmail.com](mailto:kagapa@gmail.com) or [techkagapa@gmail.com](mailto:techkagapa@gmail.com).
 - **Want to contribute code?** Make the change in the component that owns it, then open a pull request. The [developer guide](docs/developer/en/developer-guide.md) explains where each kind of change belongs.
 - **Want to improve the Kannada text?** Corrections to the interface and the guides are welcome.
 

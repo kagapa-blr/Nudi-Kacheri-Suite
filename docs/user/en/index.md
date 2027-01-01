@@ -73,6 +73,8 @@ If update information cannot be loaded, check your internet connection and use t
 
 Before reporting a problem, note your operating system, application version, editor in use, and the steps that reproduce the issue. Report reproducible problems through [GitHub Issues](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/issues).
 
+Use the same page for questions, suggestions and contact with the developers. You can also write to [kagapa@gmail.com](mailto:kagapa@gmail.com) or [techkagapa@gmail.com](mailto:techkagapa@gmail.com).
+
 ## Related resources
 
 - [Installation instructions](installation.html)
