@@ -52,5 +52,19 @@ layout: default
       toc.querySelector('ul').appendChild(item);
     });
     toc.hidden = false;
+
+    // marks the section that is being read
+    const links = toc.querySelectorAll('a');
+    function markSection() {
+      let current = 0;
+      headings.forEach((heading, index) => {
+        if (heading.getBoundingClientRect().top < 140) current = index;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = headings.length - 1;
+      links.forEach((link, index) => link.classList.toggle('active', index === current));
+    }
+    window.addEventListener('scroll', markSection, { passive: true });
+    window.addEventListener('resize', markSection);
+    markSection();
   })();
 </script>
