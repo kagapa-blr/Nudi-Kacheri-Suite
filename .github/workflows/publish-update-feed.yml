@@ -151,7 +151,7 @@ jobs:
           }
 
           # The Linux package is optional. The Linux application only opens its download link.
-          $versionPattern = [regex]::Escape($version) + '|' + [regex]::Escape($version -replace '\.(\d+)$', '-$1')
+          $versionPattern = [regex]::Escape($version) + '|' + [regex]::Escape(($version -replace '\.(\d+)$', '-$1'))
           $debPackages = @($release.assets | Where-Object {
             $_.name -match "(?i)^nudi-kacheri-suite[_-]($versionPattern)[_-].*(amd64|x64|x86_64)\.deb$"
           })
