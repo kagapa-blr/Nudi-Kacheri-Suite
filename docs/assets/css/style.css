@@ -16,6 +16,33 @@
   --radius: 10px;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --button: #1d4ed8;
+  --button-hover: #1e40af;
+  --button-text: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #111827;
+  --surface: #1a2335;
+  --surface-alt: #253047;
+  --border: #2b374d;
+  --border-strong: #46546e;
+  --text: #e8edf5;
+  --muted: #aab6c8;
+  --primary: #8ab8ff;
+  --primary-hover: #b0cfff;
+  --accent-bg: #1c2f52;
+  --accent-border: #2f4d80;
+  --code-bg: #0b111d;
+  --code-text: #e8edf5;
+  --shadow-sm: none;
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.3);
+  --header-bg: rgba(17, 24, 39, 0.94);
+  --button: #2563eb;
+  --button-hover: #1d4ed8;
+  color-scheme: dark;
 }
 
 *,
@@ -50,13 +77,13 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
 .nav-container {
-  max-width: 1120px;
+  max-width: 1920px;
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
   display: flex;
@@ -78,19 +105,11 @@ body {
   text-decoration: none;
 }
 
-.brand-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #ffffff;
-  font-family: 'Noto Sans Kannada', sans-serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  box-shadow: var(--shadow-sm);
+.brand-logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0 -4px;
 }
 
 .main-nav {
@@ -115,16 +134,16 @@ body {
 }
 
 .main-nav a.nav-cta {
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--button);
+  color: var(--button-text);
   padding: 0.45rem 0.9rem;
   border-radius: 7px;
   font-weight: 600;
 }
 
 .main-nav a.nav-cta:hover {
-  background: var(--primary-hover);
-  color: #ffffff;
+  background: var(--button-hover);
+  color: var(--button-text);
 }
 
 .nav-tools {
@@ -133,8 +152,9 @@ body {
   gap: 0.5rem;
 }
 
-.menu-btn {
-  display: none;
+.icon-btn {
+  display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -147,8 +167,19 @@ body {
   cursor: pointer;
 }
 
+.icon-btn:hover {
+  background: var(--surface-alt);
+}
+
+/* the button shows the theme that it switches to */
+[data-theme="dark"] .icon-moon,
+html:not([data-theme="dark"]) .icon-sun,
+.lang-short {
+  display: none;
+}
+
 /* Small screens: one row, the links open from the menu button */
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav-container {
     position: relative;
     gap: 0.5rem;
@@ -159,8 +190,11 @@ body {
     min-height: 44px;
   }
 
+  .nav-tools {
+    gap: 0.15rem;
+  }
+
   .menu-btn {
-    display: inline-flex;
     margin-right: -0.6rem;
   }
 
@@ -202,14 +236,24 @@ body {
   }
 }
 
-/* Large screens: the language button stays before the releases button */
-@media (min-width: 961px) {
-  .main-nav {
+/* Large screens: links, language, releases and the theme in the right corner */
+@media (min-width: 1041px) {
+  .main-nav,
+  .nav-tools {
     display: contents;
   }
 
   .main-nav a.nav-cta {
     order: 1;
+  }
+
+  .theme-btn {
+    order: 2;
+    margin: 0 -0.6rem 0 -0.5rem;
+  }
+
+  .menu-btn {
+    display: none;
   }
 }
 
@@ -295,16 +339,16 @@ body {
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: #ffffff !important;
+  background: var(--button);
+  color: var(--button-text) !important;
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--button-hover);
 }
 
 .btn-secondary {
-  background: #ffffff;
+  background: var(--bg);
   color: var(--text) !important;
   border: 1px solid var(--border-strong);
 }
@@ -410,6 +454,7 @@ pre {
   overflow-x: auto;
   margin: 1.25rem 0;
   box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
 }
 
 pre code {
@@ -443,6 +488,16 @@ hr {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-brand img {
+  flex: none;
 }
 
 .footer-links {
@@ -496,7 +551,7 @@ html[lang="kn"] body {
 }
 
 /* The guides use the full width: the menu is at the left edge, under the logo */
-body:has(.guide) :is(.nav-container, .page-wrapper, .footer-container) {
+body:has(.guide) :is(.page-wrapper, .footer-container) {
   max-width: 1920px;
 }
 
@@ -522,8 +577,8 @@ body:has(.guide) .page-wrapper {
 .guide-nav,
 .guide-toc {
   position: sticky;
-  top: 70px;
-  max-height: calc(100vh - 70px);
+  top: 72px;
+  max-height: calc(100vh - 72px);
   overflow-y: auto;
   padding-top: 2rem;
   padding-bottom: 1.5rem;
@@ -533,7 +588,7 @@ body:has(.guide) .page-wrapper {
 }
 
 .guide-nav {
-  min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 72px);
   padding-right: 1rem;
   /* the text of the menu starts under the logo, its highlight a little before it */
   margin-left: -0.65rem;
@@ -665,7 +720,7 @@ html[lang="kn"] :is(.brand, h1, h2) {
 }
 
 /* Main page */
-body:has(.home) :is(.nav-container, .page-wrapper, .footer-container) {
+body:has(.home) :is(.page-wrapper, .footer-container) {
   max-width: 1440px;
 }
 
@@ -685,6 +740,11 @@ body:has(.home) :is(.nav-container, .page-wrapper, .footer-container) {
   font-size: clamp(2.1rem, 4vw, 3.25rem);
   line-height: 1.2;
   margin-bottom: 1.1rem;
+}
+
+.home-logo {
+  display: block;
+  margin: 0 0 0.75rem -14px;
 }
 
 .home-lead {
@@ -862,13 +922,45 @@ body:has(.home) :is(.nav-container, .page-wrapper, .footer-container) {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .brand {
     gap: 0.45rem;
     font-size: 0.95rem;
   }
 
   .lang-btn {
+    min-width: 44px;
     padding: 0.38rem 0.5rem;
+  }
+
+  .lang-long {
+    display: none;
+  }
+
+  .lang-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav-container {
+    gap: 0;
+  }
+
+  .brand {
+    font-size: 0.88rem;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-tools {
+    gap: 0;
+  }
+
+  .theme-btn {
+    width: 38px;
   }
 }
