@@ -744,7 +744,7 @@ body:has(.home) :is(.page-wrapper, .footer-container) {
 
 .home-logo {
   display: block;
-  margin: 0 0 0.75rem -14px;
+  margin: 0 0 0.75rem -10px;
 }
 
 .home-lead {
