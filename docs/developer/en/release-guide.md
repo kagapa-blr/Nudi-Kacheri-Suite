@@ -16,6 +16,8 @@ One command makes all the release files of a system, with the right names. You t
 5. [Create a draft release](#5-create-the-draft-release) with the tag `v<version>` and upload them.
 6. [Publish](#6-publish-and-check) and check the update.
 
+Installed applications then find the new version by themselves: see [How users get the new version](#how-users-get-the-new-version).
+
 The examples use version `1.0.0.5`. Replace it with your version.
 
 ## 1. Set the version
@@ -151,6 +153,61 @@ Publish only when the files of every system in the release are tested and upload
 2. Open **Actions** and wait until **Publish desktop update feed** has succeeded. It makes `appcast.json`, which tells the application about the new version.
 3. Open [`appcast.json`](https://github.com/kagapa-blr/Nudi-Kacheri-Suite/releases/latest/download/appcast.json). It must show the new version, `win_64`, and `linux_64` when a `.deb` was uploaded.
 4. In the previous version, open **About → Check for updates**. It must offer the new version. Versions 1.0.0.3 and older cannot install the update, so their users run the new installer once.
+
+## How users get the new version
+
+You do not send anything to the users. Publishing the release is enough, because the installed application asks GitHub by itself:
+
+```text
+You publish the release v1.0.0.5
+        |
+GitHub Action makes appcast.json (version, file links, checksums)
+        |
+The installed application reads appcast.json when it starts
+        |
+1.0.0.5 is higher than the installed version: "Update is available"
+        |
+Windows: downloads the .exe, then installs it
+Ubuntu:  opens the download of the .deb in the browser
+```
+
+### When the user is notified
+
+The application checks once, a few seconds after every start, and whenever the user clicks **About → Check for updates**. It needs the internet. An application that stays open finds the new version only after its next start or a manual check.
+
+The notification shows the current and the new version, with three choices:
+
+| Choice | What happens |
+| --- | --- |
+| **Download** | The update is downloaded |
+| **Later** | The user is asked again after the next start |
+| **Skip** | The user is not notified about this version again. The next version is offered as usual, and **Check for updates** still offers this one |
+
+Users choose in **Settings → Updates** how this works:
+
+| Setting | Windows | Ubuntu |
+| --- | --- | --- |
+| **Notify** (default) | Asks before the download and before the installation | Asks before it opens the download |
+| **Auto** | Downloads without asking, then asks to restart | Not available |
+| **Manual** | No automatic check, only **Check for updates** | The same |
+
+### What happens during the update
+
+| Installed from | Update |
+| --- | --- |
+| Windows `.exe` | After **Download**, the application downloads the new installer and compares its checksum with `appcast.json`. It then shows **Update is ready to install**. **Restart** closes the application and opens the installer, and the user follows its steps |
+| Ubuntu `.deb` | **Download** opens the download of the new `.deb` in the browser. The user installs it with `sudo apt install ./nudi-kacheri-suite_*.deb` |
+| Windows `.zip` or `.7z` | A portable copy cannot update itself. The user downloads the new archive and extracts it to a new folder |
+
+### Why the release steps matter
+
+| If the release has | The user sees |
+| --- | --- |
+| A tag with a version that is not higher than the installed one | No notification |
+| No `appcast.json`, because the action has not finished or has failed | No notification, and an error in **Check for updates** |
+| No `.deb` | No notification on Ubuntu |
+| A Windows file replaced without running the action again | A failed update, because the checksum is different |
+| Only a draft or a pre-release | No notification |
 
 ## When something goes wrong
 
